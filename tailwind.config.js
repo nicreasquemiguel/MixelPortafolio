@@ -10,13 +10,19 @@ module.exports = {
       'lg': '1024px', 
       'xl': '1280px', 
     },
-  },
-  extend: {
-      boxShadow:{
-        neon: "0 0 10px theme(colors.red.700)"
-      }
+    extend: {
+      // Sampled from the portrait illustration
+      colors: {
+        canvas: '#181314',
+        surface: '#231c1d',
+        cream: '#fce4b4',
+        paper: '#f5ece2',
+        ember: '#f27a33',
+        plum: '#54243c',
+        ink: '#1a1110',
+        select: '#3da9ff', // editor selection blue, only for the Figma-style chrome
+      },
     },
-  
+  },
   plugins: [],
 }
-

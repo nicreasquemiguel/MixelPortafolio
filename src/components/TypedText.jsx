@@ -1,16 +1,10 @@
-import { useSyncExternalStore } from 'react'
 import { TypeAnimation } from 'react-type-animation'
-
-const query = window.matchMedia('(prefers-reduced-motion: reduce)')
-const subscribe = (callback) => {
-  query.addEventListener('change', callback)
-  return () => query.removeEventListener('change', callback)
-}
+import useReducedMotion from '../hooks/useReducedMotion'
 
 // Looping typed text. Screen readers get `label` once instead of every keystroke,
 // and visitors who prefer reduced motion see `still` without the animation.
 const TypedText = ({ words, still, label, cursor = true }) => {
-  const reducedMotion = useSyncExternalStore(subscribe, () => query.matches)
+  const reducedMotion = useReducedMotion()
 
   return (
     <>

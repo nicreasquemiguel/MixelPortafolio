@@ -1,77 +1,73 @@
-import React, { useState } from 'react'
+import React, { useCallback, useState } from 'react'
 import miguel from '../assets/miguel.webp'
 import { AiFillGithub, AiFillInstagram, AiFillLinkedin, AiOutlineFilePdf } from 'react-icons/ai'
 import { useTranslation } from 'react-i18next'
-import { generateCV } from '../utils/generateCV'
+import { downloadCV } from '../utils/downloadCV'
+import Frame from './Frame'
+import Terminal from './Terminal'
 import Toast from './Toast'
-import TypedText from './TypedText'
+
+const SOCIALS = [
+  { name: 'GitHub', icon: AiFillGithub, url: 'https://github.com/nicreasquemiguel' },
+  { name: 'LinkedIn', icon: AiFillLinkedin, url: 'https://www.linkedin.com/in/mixel/' },
+  { name: 'Instagram', icon: AiFillInstagram, url: 'https://www.instagram.com/mixeldev' },
+]
 
 const Hero = () => {
   const { t, i18n } = useTranslation("global")
   const [toastVisible, setToastVisible] = useState(false)
+  const hideToast = useCallback(() => setToastVisible(false), [])
 
-  const handleDownloadCV = () => {
+  const handleDownloadCV = async () => {
+    await downloadCV(i18n.language)
     setToastVisible(true)
-    setTimeout(() => generateCV(i18n.language), 50)
   }
 
   return (
-    <section className='px-6 pt-12 pb-16 mx-auto max-w-7xl' id='home' aria-labelledby='home-title'>
-      <p aria-hidden="true" className='mb-2 text-xs font-medium text-white/50 uppercase tracking-[0.2em]'>hero — frame</p>
-      <div className='figma-frame flex flex-col gap-8 items-center justify-center p-8 md:p-16 sm:flex-row md:gap-20 min-h-[420px]'>
+    <section className='px-6 pt-10 pb-16 mx-auto max-w-7xl' id='home' aria-labelledby='home-title'>
+      <Frame name="hero" boxed={false} className="grid grid-cols-[minmax(0,1fr)] gap-12 items-center py-6 lg:grid-cols-[1.1fr_1fr] lg:gap-10 lg:px-8 lg:py-8">
 
-        <div className='flex justify-center items-center w-52 h-52 xs:w-64 xs:h-64 md:w-80 md:h-80'>
-          <img className='object-cover w-full h-full rounded-full ring-2 ring-white/10' src={miguel} alt={t("hero.photo")} fetchPriority="high" />
-        </div>
-
-        <div className='flex flex-col items-center text-center sm:items-start sm:text-left'>
-          <h1 id='home-title' className='m-0 text-2xl font-bold text-white md:text-4xl'>{t("hero.iam")} Miguel Pineda</h1>
-          <p className='m-0 mt-1 text-base font-medium text-white/60 md:text-xl'>{t("hero.working")}</p>
-
-          <p className='m-0 mt-4 text-4xl font-bold xs:text-5xl md:text-7xl'>
-            <span className='inline-block primary-color sm:min-w-[10ch]'>
-              <TypedText
-                words={["Web Dev...", "IT Support", "Backend...", "Design..."]}
-                still="Web Dev"
-                label="Web Dev, IT Support, Backend, Design"
-              />
+        <div>
+          <h1 id='home-title' className='m-0'>
+            <span className='block text-lg font-medium text-paper/80 md:text-xl'>{t("hero.iam")} Miguel Pineda</span>
+            <span className='block mt-3 text-4xl font-extrabold leading-[1.05] tracking-tight text-cream xs:text-5xl md:text-6xl xl:text-7xl'>
+              {t("hero.role")} <span className='block text-ember'>{t("hero.roleLead")}</span>
             </span>
-          </p>
+          </h1>
+          <p className='mt-6 mb-0 max-w-[46ch] text-base leading-relaxed text-paper/80 md:text-lg'>{t("hero.pitch")}</p>
 
-          <div className="flex flex-wrap gap-3 justify-center mt-8 sm:justify-start">
-            <a href="#contact" className="inline-flex gap-2 items-center px-6 py-3 text-sm font-semibold text-white rounded-lg transition-all duration-200 bg-primary-color hover:brightness-110 hover:scale-105">
-              {t("contact.work")}
-            </a>
-
-            <button
-              onClick={handleDownloadCV}
-              className="inline-flex gap-2 items-center px-6 py-3 text-sm font-semibold text-black bg-white rounded-lg border border-white/10 transition-all duration-200 hover:brightness-95 hover:scale-105"
-            >
-              <AiOutlineFilePdf className="text-base" />
+          <div className="flex flex-wrap gap-3 mt-8">
+            <a href="#contact" className="btn btn-primary">{t("contact.work")}</a>
+            <button onClick={handleDownloadCV} className="btn btn-ghost">
+              <AiOutlineFilePdf aria-hidden="true" className="text-lg" />
               {t("hero.download")}
             </button>
           </div>
 
-          <Toast
-            message={t("hero.cvToast")}
-            visible={toastVisible}
-            onClose={() => setToastVisible(false)}
-          />
-
-          <div className="flex gap-3 mt-6 text-4xl justify-center sm:justify-start sm:-ml-1">
-            <a aria-label="GitHub" className="p-1 text-white/70 hover:text-white transition-colors duration-150" href="https://github.com/nicreasquemiguel">
-              <AiFillGithub />
-            </a>
-            <a aria-label="Instagram" className="p-1 text-white/70 hover:text-white transition-colors duration-150" href="https://www.instagram.com/mixeldev">
-              <AiFillInstagram />
-            </a>
-            <a aria-label="LinkedIn" className="p-1 text-white/70 hover:text-white transition-colors duration-150" href="https://www.linkedin.com/in/mixel/">
-              <AiFillLinkedin />
-            </a>
+          <div className="flex gap-2 mt-6 -ml-1 text-4xl">
+            {SOCIALS.map(({ name, icon: Icon, url }) => (
+              <a key={name} aria-label={name} href={url} className="p-1 transition-colors duration-150 text-paper/70 hover:text-ember">
+                <Icon aria-hidden="true" />
+              </a>
+            ))}
           </div>
         </div>
 
-      </div>
+        {/* The portrait's crossed arms rest on the terminal window */}
+        <div className="mx-auto w-full max-w-lg">
+          <img
+            className='block mx-auto w-[72%] max-w-[360px] h-auto'
+            src={miguel} width="720" height="856" alt={t("hero.photo")} fetchPriority="high"
+          />
+          <div className="overflow-hidden relative rounded-lg border shadow-2xl bg-ink border-cream/25">
+            <p className="px-4 py-2 m-0 font-mono text-xs border-b text-paper/70 border-paper/10">guest@mixel: ~</p>
+            <Terminal logClassName="h-44" />
+          </div>
+        </div>
+
+      </Frame>
+
+      <Toast message={t("hero.cvToast")} visible={toastVisible} onClose={hideToast} />
     </section>
   )
 }

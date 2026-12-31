@@ -26,14 +26,14 @@ export default function Modal({ open, onClose, labelledBy, children }) {
         tabIndex={-1}
         onClick={(e) => e.stopPropagation()}
         className={`
-          relative bg-[#252525] border border-white/[0.08] rounded-xl shadow-xl p-6 outline-none transition-[transform,opacity]
+          relative bg-surface border border-paper/[0.08] rounded-xl shadow-xl p-6 outline-none transition-[transform,opacity]
           ${open ? "scale-100 opacity-100" : "scale-125 opacity-0"}
         `}
       >
         <button
           onClick={onClose}
           aria-label={t("nav.close")}
-          className="absolute top-1 right-1 flex justify-center items-center w-11 h-11 rounded-lg text-gray-300 hover:bg-slate-700 hover:text-white"
+          className="absolute top-1 right-1 flex justify-center items-center w-11 h-11 rounded-lg text-paper/80 hover:bg-plum hover:text-cream"
         >
           <X aria-hidden="true" />
         </button>

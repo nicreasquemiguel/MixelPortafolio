@@ -16,9 +16,11 @@
         "download": "Download CV",
         "hello": "Hi!",
         "iam": "I'm ",
-        "working": "and I'm working with...",
         "cvToast": "Done! Your CV PDF was just generated dynamically in English from this site's live data.",
-        "photo": "Illustration of Miguel Pineda"
+        "photo": "Illustration of Miguel Pineda",
+        "role": "Backend Developer",
+        "roleLead": "& Team Lead",
+        "pitch": "I build medical and booking platforms with Python, Django, FastAPI and AWS."
     },
     "about": {
         "title": "About ",
@@ -32,7 +34,6 @@
         "my": "My",
         "skills": "Skills",
         "tech": "These are my stronger techs.",
-        "strongest": "Strongest",
         "groups": {
             "backend": "Backend",
             "frontend": "Frontend",
@@ -152,7 +153,8 @@
                 "label": "Team Leadership",
                 "desc": "Managing and mentoring a development team"
             }
-        }
+        },
+        "also": "I also work with"
     },
     "projects": {
         "my": "My",
@@ -260,5 +262,35 @@
         "sixMonths": "{{count}} contributions in the last 6 months",
         "less": "Less",
         "more": "More"
+    },
+    "centramed": {
+        "role": "Backend lead",
+        "web": "Web app",
+        "webDetail": "Administrative medical management",
+        "bot": "AI chatbot",
+        "botDetail": "Handles phone calls",
+        "gateway": "FastAPI gateway",
+        "gatewayDetail": "One entry point for every service",
+        "services": "Django microservices",
+        "servicesDetail": "Core business logic",
+        "cloud": "infrastructure",
+        "caption": "How a request travels. Built to FHIR, HL7 and HIPAA standards."
+    },
+    "terminal": {
+        "title": "MIXEL terminal",
+        "input": "Terminal command",
+        "welcome": "Welcome to MIXEL OS. Type a command or tap one below.",
+        "start": "Press Enter or tap the screen to continue",
+        "help": "about, projects, experience, skills, contact, cv, whoami, ls, clear",
+        "cv": "Downloading CV as PDF...",
+        "sudo": "You are already root here.",
+        "secrets": "Permission denied. Nice try.",
+        "notFound": "Command not found",
+        "commands": {
+            "projects": "projects",
+            "experience": "experience",
+            "cv": "cv",
+            "help": "help"
+        }
     }
 }

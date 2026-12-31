@@ -6,18 +6,18 @@
 
 body {
   margin: 0;
-  background-color: #1e1e1e;
-  background-image: radial-gradient(circle, rgba(255,255,255,0.11) 1px, transparent 1px);
+  background-color: #181314;
+  background-image: radial-gradient(circle, rgba(252,228,180,0.09) 1px, transparent 1px);
   background-size: 20px 20px;
   background-attachment: fixed;
   font-family: 'Inter', sans-serif;
   font-weight: 400;
-  color: #ffffff;
+  color: #f5ece2;
 }
 
 @layer base {
   :focus-visible {
-    outline: 2px solid #f87171;
+    outline: 2px solid #f27a33;
     outline-offset: 2px;
   }
 }
@@ -32,25 +32,142 @@ body {
 }
 
 .primary-color {
-  background-image: linear-gradient(to right, #ef4444, #b91c1c);
+  background-image: linear-gradient(to right, #ff9a4d, #f0601c);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   color: transparent;
 }
 
 .bg-primary-color {
-  background-image: linear-gradient(to right, #d20000, #590909);
+  background-color: #f27a33;
 }
 
 /* Figma frame card */
 .figma-frame {
-  background-color: #252525;
-  border: 1px solid rgba(255,255,255,0.08);
+  background-color: #231c1d;
+  border: 1px solid rgba(252,228,180,0.12);
   border-radius: 8px;
-  transition: border-color 0.2s ease;
 }
-.figma-frame:hover {
-  border-color: rgba(239,68,68,0.3);
+
+/* Figma-style selection, shown when a section is hovered with a mouse */
+.frame-label {
+  @apply mb-2 font-mono text-xs text-paper/60 transition-colors duration-150;
+}
+.frame-selection {
+  @apply absolute inset-0 opacity-0 pointer-events-none transition-opacity duration-150 outline outline-1 outline-select;
+}
+.frame-handle {
+  @apply absolute w-2 h-2 bg-white border border-select;
+}
+.frame-size {
+  @apply absolute left-1/2 top-full px-1.5 py-0.5 mt-1.5 font-mono text-xs whitespace-nowrap rounded-sm -translate-x-1/2 bg-select text-ink;
+}
+@media (hover: hover) {
+  .frame:hover > .frame-label { @apply text-select; }
+  .frame:hover > * > .frame-selection { @apply opacity-100; }
+}
+
+@layer components {
+  .section-title {
+    @apply m-0 text-3xl font-extrabold tracking-tight text-cream md:text-4xl;
+  }
+  .btn {
+    @apply inline-flex gap-2 justify-center items-center px-5 min-h-[44px] text-sm font-bold no-underline rounded border border-transparent transition-colors duration-150 cursor-pointer;
+  }
+  .btn-primary {
+    @apply bg-ember text-ink hover:bg-cream;
+  }
+  .btn-ghost {
+    @apply bg-transparent text-cream border-cream/30 hover:border-cream hover:bg-cream/10;
+  }
+}
+
+/* Centramed section */
+.band {
+  background-color: #2a161f;
+}
+.flow {
+  display: grid;
+  grid-template: "web bot" auto "in1 in2" 44px "gate gate" auto "out out" 44px "svc svc" auto / 1fr 1fr;
+  column-gap: 12px;
+  padding-bottom: 32px;
+}
+.flow-cloud {
+  grid-area: 3 / 1 / 6 / 3;
+  margin: -18px -14px -30px;
+  border: 1px dashed rgba(252,228,180,0.45);
+  border-radius: 12px;
+}
+.flow-cloud-label {
+  @apply inline-flex absolute gap-2 items-center px-2 font-mono text-sm text-cream;
+  right: 14px;
+  bottom: 0;
+  transform: translateY(50%);
+  background-color: #2a161f;
+}
+.flow-cloud, .flow-node, .flow-line { position: relative; }
+.flow-node {
+  @apply flex flex-col gap-3 p-4 rounded-lg border bg-canvas border-cream/25 md:p-5;
+}
+.flow-stack {
+  margin: 0 10px 10px 0;
+  box-shadow: 5px 5px 0 -1px #181314, 5px 5px 0 0 rgba(252,228,180,0.3), 10px 10px 0 -1px #181314, 10px 10px 0 0 rgba(252,228,180,0.2);
+}
+.flow-line {
+  width: 2px;
+  justify-self: center;
+  background-color: rgba(242,122,51,0.5);
+}
+.flow-pulse { position: absolute; inset: 0; opacity: 0; }
+.flow-pulse::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: -4px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #fce4b4;
+}
+.flow-pulse-in { animation: flow-down 3.2s linear infinite; }
+.flow-pulse-late { animation-delay: 1.6s; }
+.flow-pulse-out { animation: flow-down-out 1.6s linear infinite; }
+@keyframes flow-down {
+  0% { transform: translateY(-100%); opacity: 1; }
+  30% { transform: translateY(0); opacity: 1; }
+  31%, 100% { transform: translateY(0); opacity: 0; }
+}
+@keyframes flow-down-out {
+  0%, 62% { transform: translateY(-100%); opacity: 0; }
+  63% { transform: translateY(-100%); opacity: 1; }
+  99% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(0); opacity: 0; }
+}
+@media (min-width: 768px) {
+  .flow {
+    grid-template: "web in1 gate out svc" 1fr "bot in2 gate out svc" 1fr / 1.1fr 0.45fr 1fr 0.35fr 1.1fr;
+    row-gap: 20px;
+    column-gap: 0;
+    padding: 28px 28px 32px 0;
+  }
+  .flow-cloud { grid-area: 1 / 3 / 3 / 6; margin: -28px; }
+  .flow-cloud-label { right: auto; left: 20px; top: 0; bottom: auto; transform: translateY(-50%); }
+  .flow-node { justify-content: center; }
+  .flow-line { width: 100%; height: 2px; align-self: center; }
+  .flow-pulse::after { bottom: -4px; left: auto; right: -5px; }
+  .flow-pulse-in { animation-name: flow-right; }
+  .flow-pulse-out { animation-name: flow-right-out; }
+  @keyframes flow-right {
+    0% { transform: translateX(-100%); opacity: 1; }
+    30% { transform: translateX(0); opacity: 1; }
+    31%, 100% { transform: translateX(0); opacity: 0; }
+  }
+  @keyframes flow-right-out {
+    0%, 62% { transform: translateX(-100%); opacity: 0; }
+    63% { transform: translateX(-100%); opacity: 1; }
+    99% { transform: translateX(0); opacity: 1; }
+    100% { transform: translateX(0); opacity: 0; }
+  }
 }
 
 @keyframes terminal-blink {
@@ -62,9 +179,6 @@ body {
 }
 
 .nav-link {
-  @apply no-underline text-white/70 hover:text-white transition-colors duration-150;
+  @apply no-underline text-paper/80 hover:text-cream transition-colors duration-150;
 }
 
-.skill-icon {
-  @apply basis-1/4 hover:text-red-500;
-}

@@ -208,20 +208,20 @@ const BugDodgeGame = ({ onClose }) => {
         <div role="dialog" aria-modal="true" aria-label={t('easterEgg.header')} className="flex fixed inset-0 z-[100] justify-center items-center p-4 backdrop-blur-sm bg-black/80">
             <div className="figma-frame p-4 md:p-5 w-full max-w-[400px]">
                 <div className="flex justify-between items-center mb-3">
-                    <p className="text-xs font-medium text-white/70 uppercase tracking-[0.2em]">{t('easterEgg.header')}</p>
-                    <button onClick={onClose} aria-label={t('nav.close')} className="w-11 h-11 flex-shrink-0 text-lg leading-none text-white/70 bg-transparent border-none hover:text-white transition-colors">✕</button>
+                    <p className="text-xs font-medium text-paper/70 uppercase tracking-[0.2em]">{t('easterEgg.header')}</p>
+                    <button onClick={onClose} aria-label={t('nav.close')} className="w-11 h-11 flex-shrink-0 text-lg leading-none text-paper/70 bg-transparent border-none hover:text-white transition-colors">✕</button>
                 </div>
 
-                <div className="overflow-hidden relative rounded-lg border border-white/[0.08]" style={{ width: CANVAS_WIDTH, maxWidth: '100%', height: CANVAS_HEIGHT, margin: '0 auto' }}>
+                <div className="overflow-hidden relative rounded-lg border border-paper/[0.08]" style={{ width: CANVAS_WIDTH, maxWidth: '100%', height: CANVAS_HEIGHT, margin: '0 auto' }}>
                     <canvas ref={canvasRef} width={CANVAS_WIDTH} height={CANVAS_HEIGHT} className="block w-full h-full" />
 
                     {status !== 'playing' && (
                         <div className="flex absolute inset-0 flex-col gap-3 justify-center items-center text-center bg-black/70">
                             {status === 'over' ? (
                                 <>
-                                    <p className="text-sm font-semibold text-red-400">{t('easterEgg.caughtYou')}</p>
+                                    <p className="text-sm font-semibold text-ember">{t('easterEgg.caughtYou')}</p>
                                     <p className="text-2xl font-bold text-white">{score}</p>
-                                    <p className="text-xs text-white/70">{t('easterEgg.best')}: {best}</p>
+                                    <p className="text-xs text-paper/70">{t('easterEgg.best')}: {best}</p>
 
                                     {ticketId ? (
                                         <div className="w-full max-w-[220px] mx-auto p-3.5 text-left bg-white rounded-xl shadow-lg">
@@ -261,10 +261,10 @@ const BugDodgeGame = ({ onClose }) => {
                                         </div>
                                     ) : (
                                         <div className="flex flex-col gap-1 items-center">
-                                            <p className="text-xs text-white/70">{t('easterEgg.ticketPrompt')}</p>
+                                            <p className="text-xs text-paper/70">{t('easterEgg.ticketPrompt')}</p>
                                             <button
                                                 onClick={fileTicket}
-                                                className="px-3 py-1 text-xs text-white/80 rounded-md border border-white/15 hover:border-red-500/40 hover:text-white transition-colors"
+                                                className="px-3 py-1 text-xs text-paper/80 rounded-md border border-paper/15 hover:border-ember/40 hover:text-white transition-colors"
                                             >
                                                 {t('easterEgg.createTicket')}
                                             </button>
@@ -273,7 +273,7 @@ const BugDodgeGame = ({ onClose }) => {
                                 </>
                             ) : (
                                 <div className="flex flex-col gap-3 items-center px-6">
-                                    <p className="text-sm text-white/80">{t('easterEgg.instructions')}</p>
+                                    <p className="text-sm text-paper/80">{t('easterEgg.instructions')}</p>
                                     <input
                                         ref={nameInputRef}
                                         type="text"
@@ -283,13 +283,13 @@ const BugDodgeGame = ({ onClose }) => {
                                         aria-label={t('easterEgg.namePlaceholder')}
                                         placeholder={t('easterEgg.namePlaceholder')}
                                         maxLength={16}
-                                        className="px-3 py-1.5 w-40 text-base text-center text-white rounded-md border outline-none bg-white/[0.06] border-white/15 focus:border-red-500/40"
+                                        className="px-3 py-1.5 w-40 text-base text-center text-white rounded-md border outline-none bg-paper/[0.06] border-paper/15 focus:border-ember/40"
                                     />
                                 </div>
                             )}
                             <button
                                 onClick={resetGame}
-                                className="px-5 py-2 text-xs font-semibold text-white rounded-lg bg-primary-color hover:brightness-110"
+                                className="px-5 py-2 text-xs font-semibold text-ink rounded-lg bg-primary-color hover:brightness-110"
                             >
                                 {status === 'over' ? t('easterEgg.playAgain') : t('easterEgg.start')}
                             </button>
@@ -303,18 +303,18 @@ const BugDodgeGame = ({ onClose }) => {
                         onPointerDown={() => { keysRef.current.left = true }}
                         onPointerUp={() => { keysRef.current.left = false }}
                         onPointerLeave={() => { keysRef.current.left = false }}
-                        className="flex-1 py-3 text-sm text-white rounded-lg border select-none bg-white/[0.06] border-white/[0.08]"
+                        className="flex-1 py-3 text-sm text-white rounded-lg border select-none bg-paper/[0.06] border-paper/[0.08]"
                     >◀</button>
                     <button
                         aria-label={t('easterEgg.moveRight')}
                         onPointerDown={() => { keysRef.current.right = true }}
                         onPointerUp={() => { keysRef.current.right = false }}
                         onPointerLeave={() => { keysRef.current.right = false }}
-                        className="flex-1 py-3 text-sm text-white rounded-lg border select-none bg-white/[0.06] border-white/[0.08]"
+                        className="flex-1 py-3 text-sm text-white rounded-lg border select-none bg-paper/[0.06] border-paper/[0.08]"
                     >▶</button>
                 </div>
 
-                <p className="mt-3 text-xs text-center text-white/70">{t('easterEgg.controlsHint')}</p>
+                <p className="mt-3 text-xs text-center text-paper/70">{t('easterEgg.controlsHint')}</p>
             </div>
         </div>
     )

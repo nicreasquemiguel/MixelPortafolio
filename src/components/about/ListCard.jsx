@@ -13,8 +13,8 @@ const ListCard = ({ logo, mono = false, title, desc, link }) => {
         loading="lazy"
       />
       <div>
-        <h4 className="text-base font-semibold text-white leading-tight">{title}</h4>
-        <p className="text-sm text-red-400 mt-1">{desc}</p>
+        <h4 className="text-base font-semibold text-cream leading-tight">{title}</h4>
+        <p className="text-sm text-ember mt-1">{desc}</p>
       </div>
       {link && (
         <a
@@ -22,7 +22,7 @@ const ListCard = ({ logo, mono = false, title, desc, link }) => {
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`${t('courses.view')} ${title}, ${desc}`}
-          className="mt-auto flex items-center min-h-[44px] text-sm text-white/70 hover:text-white no-underline bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.08] rounded px-3 transition-colors duration-150"
+          className="mt-auto flex items-center min-h-[44px] text-sm text-paper/70 hover:text-cream no-underline bg-paper/[0.05] hover:bg-paper/[0.1] border border-paper/[0.08] rounded px-3 transition-colors duration-150"
         >
           {t('courses.view')}
         </a>

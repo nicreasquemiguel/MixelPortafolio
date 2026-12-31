@@ -41,16 +41,16 @@ const Studies = () => {
           <div key={item.title} className="figma-frame p-5 group">
             <div className="flex items-center gap-3">
               <img src={item.logo} alt="" loading="lazy" className="flex-shrink-0 h-8 w-8 object-contain" />
-              <div className="hidden xs:flex flex-shrink-0 h-8 w-8 items-center justify-center rounded bg-red-500/10 text-red-400">
+              <div className="hidden xs:flex flex-shrink-0 h-8 w-8 items-center justify-center rounded bg-ember/10 text-ember">
                 <MdSchool className="h-4 w-4" />
               </div>
               <div className="flex-1 min-w-0">
-                <h4 className="text-base font-semibold leading-snug text-white">{item.title}</h4>
-                <p className="text-sm text-white/70">{item.degree}</p>
+                <h4 className="text-base font-semibold leading-snug text-cream">{item.title}</h4>
+                <p className="text-sm text-paper/70">{item.degree}</p>
               </div>
             </div>
-            <div className="mt-4 pt-4 border-t border-white/[0.06]">
-              <p className="text-sm font-medium text-red-400">{item.period}</p>
+            <div className="mt-4 pt-4 border-t border-paper/[0.06]">
+              <p className="text-sm font-medium text-ember">{item.period}</p>
             </div>
           </div>
         ))}

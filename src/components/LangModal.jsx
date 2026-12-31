@@ -22,8 +22,8 @@ const LangModal = ({ open, onClose }) => {
     <Modal open={open} onClose={() => choose(i18n.language)} labelledBy="lang-title">
       <div className="w-56 text-center">
         <div className="mx-auto mt-6 mb-4">
-          <h2 id="lang-title" className="text-lg font-black text-white">English / Español?</h2>
-          <p className="text-sm text-white/70">{t("language.prompt")}</p>
+          <h2 id="lang-title" className="text-lg font-black text-cream">English / Español?</h2>
+          <p className="text-sm text-paper/70">{t("language.prompt")}</p>
         </div>
         <div className="flex gap-4">
           {LANGUAGES.map(({ code, label }) => (
@@ -31,7 +31,7 @@ const LangModal = ({ open, onClose }) => {
               key={code}
               lang={code}
               onClick={() => choose(code)}
-              className="w-full font-bold text-white rounded-xl border-none h-[45px] bg-slate-900/40 hover:bg-slate-900/70"
+              className="w-full font-bold text-cream rounded-xl border-none h-[45px] bg-plum/60 hover:bg-plum"
             >
               {label}
             </button>

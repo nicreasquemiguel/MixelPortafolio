@@ -15,10 +15,12 @@
     "hero": {
         "download": "Descargar CV",
         "hello": "Hola! ",
-        "working": "trabajo lo siguiente...",
         "iam": "Soy ",
         "cvToast": "¡Listo! Tu CV en PDF se generó dinámicamente en español a partir de los datos en vivo de este sitio.",
-        "photo": "Ilustración de Miguel Pineda"
+        "photo": "Ilustración de Miguel Pineda",
+        "role": "Desarrollador Backend",
+        "roleLead": "y Líder de Equipo",
+        "pitch": "Construyo plataformas médicas y de reservaciones con Python, Django, FastAPI y AWS."
     },
     "about": {
         "title": "Sobre ",
@@ -32,7 +34,6 @@
         "my": "Mis",
         "skills": "Habilidades",
         "tech": "Mis techs más fuertes.",
-        "strongest": "Mi fuerte",
         "groups": {
             "backend": "Backend",
             "frontend": "Frontend",
@@ -152,7 +153,8 @@
                 "label": "Liderazgo de equipo",
                 "desc": "Gestión y mentoría de un equipo de desarrollo"
             }
-        }
+        },
+        "also": "También trabajo con"
     },
     "projects": {
         "my": "Mis",
@@ -260,5 +262,35 @@
         "sixMonths": "{{count}} contribuciones en 6 meses",
         "less": "Menos",
         "more": "Más"
+    },
+    "centramed": {
+        "role": "Líder de backend",
+        "web": "App web",
+        "webDetail": "Gestión médica administrativa",
+        "bot": "Chatbot con IA",
+        "botDetail": "Atiende llamadas telefónicas",
+        "gateway": "Gateway en FastAPI",
+        "gatewayDetail": "Un solo punto de entrada para todos los servicios",
+        "services": "Microservicios en Django",
+        "servicesDetail": "Lógica de negocio principal",
+        "cloud": "infraestructura",
+        "caption": "Así viaja una petición. Construido bajo los estándares FHIR, HL7 y HIPAA."
+    },
+    "terminal": {
+        "title": "Terminal MIXEL",
+        "input": "Comando de terminal",
+        "welcome": "Bienvenido a MIXEL OS. Escribe un comando o toca uno de abajo.",
+        "start": "Presiona Enter o toca la pantalla para continuar",
+        "help": "sobre, proyectos, experiencia, habilidades, contacto, cv, whoami, ls, limpiar",
+        "cv": "Descargando el CV en PDF...",
+        "sudo": "Aquí ya eres root.",
+        "secrets": "Permiso denegado. Buen intento.",
+        "notFound": "Comando no encontrado",
+        "commands": {
+            "projects": "proyectos",
+            "experience": "experiencia",
+            "cv": "cv",
+            "help": "ayuda"
+        }
     }
 }

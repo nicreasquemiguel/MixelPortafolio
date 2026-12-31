@@ -1,5 +1,12 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import beer from '../games/beer'
+import soccer from '../games/soccer'
+import { HEIGHT, WIDTH } from '../games/shared'
+import useDialog from '../hooks/useDialog'
+import { OPEN_GAME } from '../utils/openGame'
+
+const GAMES = { soccer, beer }
 
 const KONAMI_SEQUENCE = [
     'ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown',
@@ -7,190 +14,102 @@ const KONAMI_SEQUENCE = [
     'b', 'a'
 ]
 
-const CANVAS_WIDTH = 340
-const CANVAS_HEIGHT = 460
-const PLAYER_SIZE = 32
-const PLAYER_SPEED = 6
-
-const drawBug = (ctx, x, y, size) => {
-    const cx = x + size / 2
-    const cy = y + size / 2
-
-    ctx.fillStyle = 'rgba(255,255,255,0.9)'
-    ctx.strokeStyle = 'rgba(255,255,255,0.9)'
-    ctx.lineWidth = 1.5
-
-    ctx.beginPath()
-    ctx.ellipse(cx, cy, size * 0.26, size * 0.36, 0, 0, Math.PI * 2)
-    ctx.fill()
-
-    ctx.beginPath()
-    ctx.arc(cx, cy - size * 0.34, size * 0.16, 0, Math.PI * 2)
-    ctx.fill()
-
-    for (let i = -1; i <= 1; i++) {
-        const legY = cy + i * size * 0.18
-        ctx.beginPath()
-        ctx.moveTo(cx - size * 0.2, legY)
-        ctx.lineTo(cx - size * 0.42, legY + size * 0.1)
-        ctx.moveTo(cx + size * 0.2, legY)
-        ctx.lineTo(cx + size * 0.42, legY + size * 0.1)
-        ctx.stroke()
-    }
-
-    ctx.beginPath()
-    ctx.moveTo(cx - size * 0.06, cy - size * 0.46)
-    ctx.lineTo(cx - size * 0.16, cy - size * 0.6)
-    ctx.moveTo(cx + size * 0.06, cy - size * 0.46)
-    ctx.lineTo(cx + size * 0.16, cy - size * 0.6)
-    ctx.stroke()
+// Keeps the canvas in proportion and shrinks it so the whole window fits on short screens
+const CANVAS_BOX = {
+    aspectRatio: `${WIDTH} / ${HEIGHT}`,
+    width: `max(236px, min(100%, ${WIDTH}px, (100dvh - 220px) * ${WIDTH / HEIGHT}))`,
 }
 
-const BugDodgeGame = ({ onClose }) => {
-    const { t, i18n } = useTranslation('global')
-    const priorities = t('easterEgg.priorities', { returnObjects: true })
-    const titles = t('easterEgg.titles', { returnObjects: true })
+// Sharp on high-density screens
+const SCALE = Math.min(3, window.devicePixelRatio || 1)
 
+// Window, start screen and score screen shared by both games
+const GameDialog = ({ game, onClose }) => {
+    const { t } = useTranslation('global')
+    const text = (key, options) => t(`easterEgg.${game.id}.${key}`, options)
+    const priorities = t('easterEgg.priorities', { returnObjects: true })
+    const titles = text('titles', { returnObjects: true })
+
+    const dialogRef = useRef(null)
     const canvasRef = useRef(null)
-    const frameRef = useRef(null)
+    const nameInputRef = useRef(null)
     const keysRef = useRef({ left: false, right: false })
     const stateRef = useRef(null)
+    if (!stateRef.current) stateRef.current = game.create()
+
     const [status, setStatus] = useState('idle')
+    const [ending, setEnding] = useState(null)
     const [score, setScore] = useState(0)
     const [best, setBest] = useState(0)
     const [ticketId, setTicketId] = useState(null)
     const [priority, setPriority] = useState(priorities[0])
     const [ticketTitle, setTicketTitle] = useState(titles[0])
     const [playerName, setPlayerName] = useState('')
-    const initialRef = useRef('M')
-    const nameInputRef = useRef(null)
-    const scoreLabelRef = useRef('SCORE')
+    const initial = (playerName.trim()[0] || 'M').toUpperCase()
+
+    useDialog(dialogRef, true, onClose)
 
     useEffect(() => {
-        const trimmed = playerName.trim()
-        initialRef.current = trimmed ? trimmed[0].toUpperCase() : 'M'
-    }, [playerName])
-
-    useEffect(() => {
-        scoreLabelRef.current = t('easterEgg.score')
-    }, [t, i18n.language])
-
-    useEffect(() => {
-        if (status !== 'idle') return
         const id = requestAnimationFrame(() => nameInputRef.current?.focus())
         return () => cancelAnimationFrame(id)
-    }, [status])
+    }, [])
 
-    const resetGame = useCallback(() => {
-        stateRef.current = {
-            playerX: CANVAS_WIDTH / 2 - PLAYER_SIZE / 2,
-            bugs: [],
-            frame: 0,
-            speed: 2.4,
-            score: 0,
-        }
-        setScore(0)
+    const startGame = () => {
+        // The first game uses what the start screen already shows
+        if (status !== 'idle') stateRef.current = game.create()
+        keysRef.current = { left: false, right: false }
         setTicketId(null)
         setPriority(priorities[0])
         setStatus('playing')
-    }, [priorities])
+    }
 
-    const fileTicket = useCallback(() => {
+    const fileTicket = () => {
         setTicketId(`MIXEL-${Math.floor(100 + Math.random() * 900)}`)
         setTicketTitle(titles[Math.floor(Math.random() * titles.length)])
-    }, [titles])
+    }
+
+    // Always the latest values, without restarting the loop or the listeners
+    const latest = useRef({})
+    useEffect(() => {
+        latest.current = { startGame, view: { initial, labels: text('labels', { returnObjects: true }) } }
+    })
 
     useEffect(() => {
-        const canvas = canvasRef.current
-        const ctx = canvas.getContext('2d')
+        const ctx = canvasRef.current.getContext('2d')
+        ctx.setTransform(SCALE, 0, 0, SCALE, 0, 0)
+        let last = null
+        let frame
 
-        const draw = () => {
-            ctx.fillStyle = '#161616'
-            ctx.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT)
-
-            ctx.fillStyle = 'rgba(255,255,255,0.06)'
-            for (let x = 10; x < CANVAS_WIDTH; x += 20) {
-                for (let y = 10; y < CANVAS_HEIGHT; y += 20) {
-                    ctx.fillRect(x, y, 1.5, 1.5)
-                }
+        const loop = (now) => {
+            const state = stateRef.current
+            // Capped, so coming back to a paused tab doesn't skip ahead
+            const dt = Math.min(0.05, (now - (last ?? now)) / 1000)
+            last = now
+            const reason = status === 'playing' ? game.step(state, dt, keysRef.current) : null
+            game.draw(ctx, state, latest.current.view)
+            if (reason) {
+                setScore(state.score)
+                setBest((prev) => Math.max(prev, state.score))
+                setEnding(reason)
+                setStatus('over')
+                return
             }
-
-            if (status === 'playing' && stateRef.current) {
-                const s = stateRef.current
-
-                if (keysRef.current.left) s.playerX -= PLAYER_SPEED
-                if (keysRef.current.right) s.playerX += PLAYER_SPEED
-                s.playerX = Math.max(0, Math.min(CANVAS_WIDTH - PLAYER_SIZE, s.playerX))
-
-                s.frame += 1
-                const spawnEvery = Math.max(18, 42 - Math.floor(s.score / 5))
-                if (s.frame % spawnEvery === 0) {
-                    s.bugs.push({
-                        x: Math.random() * (CANVAS_WIDTH - 24),
-                        y: -24,
-                        size: 22 + Math.random() * 10,
-                    })
-                }
-
-                s.speed = 2.4 + s.score * 0.06
-                s.bugs.forEach(b => { b.y += s.speed })
-                s.bugs = s.bugs.filter(b => b.y < CANVAS_HEIGHT + 30)
-
-                if (s.frame % 6 === 0) {
-                    s.score += 1
-                    setScore(s.score)
-                }
-
-                const playerBox = { x: s.playerX, y: CANVAS_HEIGHT - PLAYER_SIZE - 12, w: PLAYER_SIZE, h: PLAYER_SIZE }
-                for (const b of s.bugs) {
-                    const bugBox = { x: b.x, y: b.y, w: b.size, h: b.size }
-                    if (
-                        playerBox.x < bugBox.x + bugBox.w &&
-                        playerBox.x + playerBox.w > bugBox.x &&
-                        playerBox.y < bugBox.y + bugBox.h &&
-                        playerBox.y + playerBox.h > bugBox.y
-                    ) {
-                        setBest(prev => Math.max(prev, s.score))
-                        setStatus('over')
-                    }
-                }
-
-                s.bugs.forEach(b => drawBug(ctx, b.x, b.y, b.size))
-
-                const grad = ctx.createLinearGradient(0, 0, PLAYER_SIZE, 0)
-                grad.addColorStop(0, '#ef4444')
-                grad.addColorStop(1, '#b91c1c')
-                ctx.fillStyle = grad
-                ctx.beginPath()
-                ctx.roundRect(playerBox.x, playerBox.y, playerBox.w, playerBox.h, 8)
-                ctx.fill()
-                ctx.fillStyle = '#ffffff'
-                ctx.font = 'bold 14px sans-serif'
-                ctx.textAlign = 'center'
-                ctx.fillText(initialRef.current, playerBox.x + playerBox.w / 2, playerBox.y + playerBox.h / 2 + 5)
-                ctx.textAlign = 'left'
-
-                ctx.fillStyle = 'rgba(255,255,255,0.4)'
-                ctx.font = '11px monospace'
-                ctx.fillText(`${scoreLabelRef.current} ${s.score}`, 10, 20)
-            }
-
-            frameRef.current = requestAnimationFrame(draw)
+            frame = requestAnimationFrame(loop)
         }
 
-        frameRef.current = requestAnimationFrame(draw)
-        return () => cancelAnimationFrame(frameRef.current)
-    }, [status])
+        frame = requestAnimationFrame(loop)
+        return () => cancelAnimationFrame(frame)
+    }, [status, game])
 
     useEffect(() => {
         const handleKeyDown = (e) => {
-            if (e.key === 'Escape') { onClose(); return }
             if (e.key === 'ArrowLeft') keysRef.current.left = true
             if (e.key === 'ArrowRight') keysRef.current.right = true
-            if ((e.key === 'Enter' || e.key === ' ') && status !== 'playing' && e.target.tagName !== 'INPUT') {
-                e.preventDefault()
-                resetGame()
-            }
+            // Let the buttons and the name field handle their own Enter and Space
+            if ((e.key !== 'Enter' && e.key !== ' ') || e.repeat || e.target.closest?.('button, input, select')) return
+            e.preventDefault()
+            if (status === 'playing') game.shoot?.(stateRef.current)
+            else latest.current.startGame()
         }
         const handleKeyUp = (e) => {
             if (e.key === 'ArrowLeft') keysRef.current.left = false
@@ -202,25 +121,37 @@ const BugDodgeGame = ({ onClose }) => {
             window.removeEventListener('keydown', handleKeyDown)
             window.removeEventListener('keyup', handleKeyUp)
         }
-    }, [status, onClose, resetGame])
+    }, [status, game])
+
+    // Mouse or finger
+    const handlePointerMove = (e) => {
+        if (status !== 'playing') return
+        const box = e.currentTarget.getBoundingClientRect()
+        game.point(stateRef.current, (e.clientX - box.left) * (WIDTH / box.width))
+    }
+    const handlePointerDown = (e) => {
+        if (status !== 'playing') return
+        handlePointerMove(e)
+        game.shoot?.(stateRef.current)
+    }
 
     return (
-        <div role="dialog" aria-modal="true" aria-label={t('easterEgg.header')} className="flex fixed inset-0 z-[100] justify-center items-center p-4 backdrop-blur-sm bg-black/80">
-            <div className="figma-frame p-4 md:p-5 w-full max-w-[400px]">
+        <div ref={dialogRef} role="dialog" aria-modal="true" aria-label={text('header')} tabIndex={-1} className="flex overflow-y-auto fixed inset-0 z-[100] p-4 outline-none bg-black/90">
+            <div className="figma-frame p-4 m-auto md:p-5 w-full max-w-[400px]">
                 <div className="flex justify-between items-center mb-3">
-                    <p className="text-xs font-medium text-paper/70 uppercase tracking-[0.2em]">{t('easterEgg.header')}</p>
+                    <p className="text-xs font-medium text-paper/70 uppercase tracking-[0.2em]">{text('header')}</p>
                     <button onClick={onClose} aria-label={t('nav.close')} className="w-11 h-11 flex-shrink-0 text-lg leading-none text-paper/70 bg-transparent border-none hover:text-white transition-colors">✕</button>
                 </div>
 
-                <div className="overflow-hidden relative rounded-lg border border-paper/[0.08]" style={{ width: CANVAS_WIDTH, maxWidth: '100%', height: CANVAS_HEIGHT, margin: '0 auto' }}>
-                    <canvas ref={canvasRef} width={CANVAS_WIDTH} height={CANVAS_HEIGHT} className="block w-full h-full" />
+                <div className="overflow-hidden relative mx-auto rounded-lg border border-paper/[0.08]" style={CANVAS_BOX}>
+                    <canvas ref={canvasRef} width={WIDTH * SCALE} height={HEIGHT * SCALE} onPointerDown={handlePointerDown} onPointerMove={handlePointerMove} className="block w-full h-full touch-none" />
 
                     {status !== 'playing' && (
                         <div className="flex absolute inset-0 flex-col gap-3 justify-center items-center text-center bg-black/70">
                             {status === 'over' ? (
                                 <>
-                                    <p className="text-sm font-semibold text-ember">{t('easterEgg.caughtYou')}</p>
-                                    <p className="text-2xl font-bold text-white">{score}</p>
+                                    <p className="text-sm font-semibold text-ember">{text(`over.${ending}`)}</p>
+                                    <p className="text-2xl font-bold text-white">{score} {game.emoji}</p>
                                     <p className="text-xs text-paper/70">{t('easterEgg.best')}: {best}</p>
 
                                     {ticketId ? (
@@ -256,7 +187,7 @@ const BugDodgeGame = ({ onClose }) => {
                                                     </span>
                                                     <span className="text-xs font-medium text-gray-700">{ticketId}</span>
                                                 </div>
-                                                <span className="flex justify-center items-center w-6 h-6 text-[10px] font-bold text-white bg-red-600 rounded-full" title={playerName.trim() || t('easterEgg.playerFallback')}>{initialRef.current}</span>
+                                                <span className="flex justify-center items-center w-6 h-6 text-[10px] font-bold text-white bg-red-600 rounded-full" title={playerName.trim() || t('easterEgg.playerFallback')}>{initial}</span>
                                             </div>
                                         </div>
                                     ) : (
@@ -273,13 +204,13 @@ const BugDodgeGame = ({ onClose }) => {
                                 </>
                             ) : (
                                 <div className="flex flex-col gap-3 items-center px-6">
-                                    <p className="text-sm text-paper/80">{t('easterEgg.instructions')}</p>
+                                    <p className="text-sm text-paper/80">{text('instructions')}</p>
                                     <input
                                         ref={nameInputRef}
                                         type="text"
                                         value={playerName}
                                         onChange={(e) => setPlayerName(e.target.value)}
-                                        onKeyDown={(e) => { if (e.key === 'Enter') resetGame() }}
+                                        onKeyDown={(e) => { if (e.key === 'Enter') startGame() }}
                                         aria-label={t('easterEgg.namePlaceholder')}
                                         placeholder={t('easterEgg.namePlaceholder')}
                                         maxLength={16}
@@ -288,7 +219,7 @@ const BugDodgeGame = ({ onClose }) => {
                                 </div>
                             )}
                             <button
-                                onClick={resetGame}
+                                onClick={startGame}
                                 className="px-5 py-2 text-xs font-semibold text-ink rounded-lg bg-primary-color hover:brightness-110"
                             >
                                 {status === 'over' ? t('easterEgg.playAgain') : t('easterEgg.start')}
@@ -297,39 +228,48 @@ const BugDodgeGame = ({ onClose }) => {
                     )}
                 </div>
 
-                <div className="flex gap-2 justify-center mt-4 sm:hidden">
-                    <button
-                        aria-label={t('easterEgg.moveLeft')}
-                        onPointerDown={() => { keysRef.current.left = true }}
-                        onPointerUp={() => { keysRef.current.left = false }}
-                        onPointerLeave={() => { keysRef.current.left = false }}
-                        className="flex-1 py-3 text-sm text-white rounded-lg border select-none bg-paper/[0.06] border-paper/[0.08]"
-                    >◀</button>
-                    <button
-                        aria-label={t('easterEgg.moveRight')}
-                        onPointerDown={() => { keysRef.current.right = true }}
-                        onPointerUp={() => { keysRef.current.right = false }}
-                        onPointerLeave={() => { keysRef.current.right = false }}
-                        className="flex-1 py-3 text-sm text-white rounded-lg border select-none bg-paper/[0.06] border-paper/[0.08]"
-                    >▶</button>
-                </div>
+                {game.arrowButtons && (
+                    <div className="flex gap-2 justify-center mt-4 sm:hidden">
+                        <button
+                            aria-label={t('easterEgg.moveLeft')}
+                            onPointerDown={() => { keysRef.current.left = true }}
+                            onPointerUp={() => { keysRef.current.left = false }}
+                            onPointerLeave={() => { keysRef.current.left = false }}
+                            className="flex-1 py-3 text-sm text-white rounded-lg border select-none bg-paper/[0.06] border-paper/[0.08]"
+                        >◀</button>
+                        <button
+                            aria-label={t('easterEgg.moveRight')}
+                            onPointerDown={() => { keysRef.current.right = true }}
+                            onPointerUp={() => { keysRef.current.right = false }}
+                            onPointerLeave={() => { keysRef.current.right = false }}
+                            className="flex-1 py-3 text-sm text-white rounded-lg border select-none bg-paper/[0.06] border-paper/[0.08]"
+                        >▶</button>
+                    </div>
+                )}
 
-                <p className="mt-3 text-xs text-center text-paper/70">{t('easterEgg.controlsHint')}</p>
+                <p className="mt-3 text-xs text-center text-paper/70">{text('controlsHint')}</p>
             </div>
         </div>
     )
 }
 
+// The Konami code opens the soccer game. The terminal opens either one.
 const EasterEgg = () => {
-    const [unlocked, setUnlocked] = useState(false)
+    const [gameId, setGameId] = useState(null)
     const progressRef = useRef(0)
 
     useEffect(() => {
-        console.log('%c\u{1F47E} Psst... try the Konami Code.', 'color:#ef4444;font-weight:bold;font-size:12px;')
+        console.log('%c\u{26BD} Psst... try the Konami Code.', 'color:#f27a33;font-weight:bold;font-size:12px;')
     }, [])
 
     useEffect(() => {
-        if (unlocked) return
+        const open = (e) => setGameId(e.detail)
+        window.addEventListener(OPEN_GAME, open)
+        return () => window.removeEventListener(OPEN_GAME, open)
+    }, [])
+
+    useEffect(() => {
+        if (gameId) return
         const handleKeyDown = (e) => {
             const expected = KONAMI_SEQUENCE[progressRef.current]
             const key = e.key.length === 1 ? e.key.toLowerCase() : e.key
@@ -337,7 +277,7 @@ const EasterEgg = () => {
                 progressRef.current += 1
                 if (progressRef.current === KONAMI_SEQUENCE.length) {
                     progressRef.current = 0
-                    setUnlocked(true)
+                    setGameId('soccer')
                 }
             } else {
                 progressRef.current = key === KONAMI_SEQUENCE[0] ? 1 : 0
@@ -345,10 +285,10 @@ const EasterEgg = () => {
         }
         window.addEventListener('keydown', handleKeyDown)
         return () => window.removeEventListener('keydown', handleKeyDown)
-    }, [unlocked])
+    }, [gameId])
 
-    if (!unlocked) return null
-    return <BugDodgeGame onClose={() => setUnlocked(false)} />
+    if (!gameId) return null
+    return <GameDialog game={GAMES[gameId]} onClose={() => setGameId(null)} />
 }
 
 export default EasterEgg

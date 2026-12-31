@@ -195,19 +195,14 @@
         "github": "GitHub"
     },
     "easterEgg": {
-        "header": "easter egg — dodge the bugs",
-        "instructions": "You found the Konami code. Dodge the bugs, 🐛 survive as long as you can.",
         "namePlaceholder": "Your name",
         "start": "Start",
         "playAgain": "Play again",
-        "caughtYou": "Bug caught you!",
         "best": "best",
-        "score": "SCORE",
-        "ticketPrompt": "Would you like to create a Jira ticket for this bug?",
+        "ticketPrompt": "Would you like to create a Jira ticket for this incident?",
         "createTicket": "🎫 Create ticket",
         "bugTag": "bug",
         "playerFallback": "Player",
-        "controlsHint": "Arrow keys to move · Esc to close",
         "priorities": [
             "Whenever",
             "Meh",
@@ -217,31 +212,80 @@
             "Blocker (jk)",
             "Someday™"
         ],
-        "titles": [
-            "Bug caught the player",
-            "Player collided with undocumented feature",
-            "Cannot reproduce... oh wait, yes I can",
-            "Works on my machine",
-            "It's not a bug, it's a feature",
-            "Player.exe has stopped responding",
-            "Null reference: player_dignity",
-            "Merge conflict between player and bug",
-            "404: player survival not found",
-            "Segmentation fault (core dumped)",
-            "Bug achieved game over via unauthorized means",
-            "Player got rekt in production",
-            "Uncaught exception: YouDied",
-            "Race condition: bug won",
-            "Player state corrupted by bug.exe",
-            "Off-by-one error caused instant death",
-            "Memory leak: player's will to live",
-            "Stack overflow: too many bugs",
-            "Infinite loop of regret",
-            "TODO: fix this before the demo"
-        ],
         "moveLeft": "Move left",
         "moveRight": "Move right",
-        "priority": "Priority"
+        "priority": "Priority",
+        "soccer": {
+            "header": "easter egg — penalty shootout",
+            "instructions": "You found the hidden game. Score past the bug 🐛 in goal. Miss three and it's over.",
+            "over": {
+                "saved": "The bug saved it!",
+                "wide": "Way off target!"
+            },
+            "labels": {
+                "score": "GOALS",
+                "goal": "¡GOL!",
+                "saved": "Saved!",
+                "wide": "Wide!"
+            },
+            "controlsHint": "Arrow keys and Space, or tap the goal to shoot · Esc to close",
+            "titles": [
+                "Bug saved the penalty",
+                "It was never a penalty",
+                "Cannot reproduce... let me shoot again",
+                "Works on my pitch",
+                "It's not a bug, it's the goalkeeper",
+                "404: goal not found",
+                "VAR closed this as won't fix",
+                "Race condition: the keeper got there first",
+                "Off-by-one error: hit the post",
+                "Uncaught exception: BallInOrbit",
+                "Ball out of range",
+                "Offside on line 90",
+                "Memory leak: forgot how to kick",
+                "Merge conflict between defender and keeper",
+                "Goalkeeper has admin permissions",
+                "Infinite loop: extra time",
+                "Rollback requested to the first half",
+                "Shot on a Friday, without tests",
+                "Goalposts moved in production",
+                "TODO: practice before the demo"
+            ]
+        },
+        "beer": {
+            "header": "easter egg — catch the beers",
+            "instructions": "You found the real secret. Catch the beers 🍺 and keep the bugs 🐛 out of your mug. Drop three and it's over.",
+            "over": {
+                "bug": "There's a bug in your beer!",
+                "spilled": "Three beers on the floor. Last call."
+            },
+            "labels": {
+                "score": "BEERS"
+            },
+            "controlsHint": "Arrow keys, mouse or finger to move · Esc to close",
+            "titles": [
+                "Bug found in beer",
+                "Cannot reproduce... pour me another",
+                "Works on my bar",
+                "It's not a bug, it's protein",
+                "Null reference: beer not found",
+                "404: beer not found",
+                "418: I'm a mug, not a teapot",
+                "Memory leak: how many was that?",
+                "Mug overflow",
+                "Deployed on Friday, after the third one",
+                "Merge conflict between lager and stout",
+                "Race condition: the floor won",
+                "Off-by-one error: one beer short",
+                "Uncaught exception: BeerSpilled",
+                "Foam out of range",
+                "Bartender closed this as won't fix",
+                "Infinite loop: another round",
+                "Production is down... so is the beer",
+                "Rollback requested to the previous round",
+                "TODO: buy more before the demo"
+            ]
+        }
     },
     "language": {
         "prompt": "Choose your preferred language"
@@ -281,10 +325,12 @@
         "input": "Terminal command",
         "welcome": "Welcome to MIXEL OS. Type a command or tap one below.",
         "start": "Press Enter or tap the screen to continue",
-        "help": "about, projects, experience, skills, contact, cv, whoami, ls, clear",
+        "help": "about, projects, experience, skills, contact, cv, whoami, ls, clear\nEaster egg: soccer, or ↑ ↑ ↓ ↓ ← → ← → B A",
         "cv": "Downloading CV as PDF...",
+        "soccer": "The referee blows the whistle...",
+        "beer": "Pouring a cold one...",
         "sudo": "You are already root here.",
-        "secrets": "Permission denied. Nice try.",
+        "secrets": "Permission denied. Nice try. We only serve beer here.",
         "notFound": "Command not found",
         "commands": {
             "projects": "projects",

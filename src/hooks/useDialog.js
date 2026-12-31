@@ -17,7 +17,8 @@ const useDialog = (ref, open, onClose) => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') { onCloseRef.current(); return }
       if (e.key !== 'Tab') return
-      const items = [...node.querySelectorAll(FOCUSABLE)]
+      // Skip controls hidden at this screen size
+      const items = [...node.querySelectorAll(FOCUSABLE)].filter((el) => el.getClientRects().length)
       const first = items[0]
       const last = items[items.length - 1]
       const active = document.activeElement

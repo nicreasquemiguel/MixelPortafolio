@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import cvData from '../data/cvData'
 import { centramed, projects } from '../data/projects'
 import { downloadCV } from '../utils/downloadCV'
+import { openGame } from '../utils/openGame'
 
 const ALIASES = {
   ayuda: 'help',
@@ -11,6 +12,12 @@ const ALIASES = {
   experiencia: 'experience',
   habilidades: 'skills',
   contacto: 'contact',
+  futbol: 'soccer',
+  'fútbol': 'soccer',
+  football: 'soccer',
+  juego: 'soccer',
+  game: 'soccer',
+  cerveza: 'beer',
   limpiar: 'clear',
   salir: 'exit',
 }
@@ -58,6 +65,9 @@ const Terminal = ({ onExit, autoFocus = false, logClassName = '' }) => {
     )),
     contact: () => <a href={`mailto:${cv.email}`} className="text-cream underline underline-offset-4 hover:text-ember">{cv.email}</a>,
     cv: () => { downloadCV(lang); return t('terminal.cv') },
+    soccer: () => { onExit?.(); openGame('soccer'); return t('terminal.soccer') },
+    // Not in the help on purpose; secrets.txt drops the hint
+    beer: () => { onExit?.(); openGame('beer'); return t('terminal.beer') },
     sudo: () => t('terminal.sudo'),
     ls: () => 'about  projects  experience  skills  contact  cv  secrets.txt',
     'cat secrets.txt': () => t('terminal.secrets'),

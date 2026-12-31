@@ -1,63 +1,196 @@
 {
-    "nav":{
-        "home":"Home",
-        "about":"About",
-        "skills":"Skills",
-        "projects":"Projects",
-        "contact":"Contact "
+    "nav": {
+        "home": "Home",
+        "about": "About",
+        "skills": "Skills",
+        "projects": "Projects",
+        "contact": "Contact ",
+        "experience": "Experience",
+        "openMenu": "Open menu",
+        "menu": "Menu",
+        "changeLanguage": "Change language",
+        "openTerminal": "MIXEL, open terminal",
+        "close": "Close"
     },
-    "hero":{
-        "download":"Download CV",
-        "hello":"Hi!",
-        "iam":"I'm ",
-        "working":"and I'm working with...",
-        "cvToast":"Done! Your CV PDF was just generated dynamically in English from this site's live data."
+    "hero": {
+        "download": "Download CV",
+        "hello": "Hi!",
+        "iam": "I'm ",
+        "working": "and I'm working with...",
+        "cvToast": "Done! Your CV PDF was just generated dynamically in English from this site's live data.",
+        "photo": "Illustration of Miguel Pineda"
     },
-    "about":{
+    "about": {
         "title": "About ",
         "paragraph": "Well-rounded software developer with expertise in Python/Django backend development, a strong grasp of front-end technologies, and a touch of design sensibility for creating intuitive digital experiences. Backed by extensive IT support experience and a proven ability to troubleshoot and optimize operations.",
-        "studies":"Studies (2)",
-        "courses":"Courses (5)",
-        "uvm":"University of ",
-        "uvm-dip":"Computing System Engineer (2021)",
-        "udg":"University of  ",
-        "udg-dip":"Computing tech (2015)"
+        "studies": "Studies (2)",
+        "courses": "Courses (7)",
+        "photo": "Illustration of Miguel working on a laptop",
+        "graduation": "Illustration of Miguel at graduation"
     },
-    "skills":{
-        "my":"My",
-        "skills":"Skills",
-        "tech":"These are my stronger techs."
+    "skills": {
+        "my": "My",
+        "skills": "Skills",
+        "tech": "These are my stronger techs.",
+        "strongest": "Strongest",
+        "groups": {
+            "backend": "Backend",
+            "frontend": "Frontend",
+            "devops": "DevOps & Cloud",
+            "it": "IT & Support"
+        },
+        "items": {
+            "python": {
+                "label": "Python",
+                "desc": "Primary language for backend services and automation"
+            },
+            "django": {
+                "label": "Django",
+                "desc": "Core framework for building microservices and business logic"
+            },
+            "fastapi": {
+                "label": "FastAPI",
+                "desc": "Used to build a gateway unifying service communication"
+            },
+            "apis": {
+                "label": "REST APIs",
+                "desc": "Designing and consuming RESTful APIs across services"
+            },
+            "microsvcs": {
+                "label": "Microservices",
+                "desc": "Architecting decoupled, independently deployable services"
+            },
+            "databases": {
+                "label": "Databases",
+                "desc": "Relational data modeling and query optimization"
+            },
+            "ai": {
+                "label": "AI Integration",
+                "desc": "Directed an AI-powered chatbot with call handling capabilities"
+            },
+            "elevenlabs": {
+                "label": "ElevenLabs",
+                "desc": "Voice AI used to power conversational call handling"
+            },
+            "redis": {
+                "label": "Redis",
+                "desc": "Caching and message brokering for background tasks"
+            },
+            "celery": {
+                "label": "Celery",
+                "desc": "Asynchronous task queues for background processing"
+            },
+            "pytest": {
+                "label": "Pytest",
+                "desc": "Automated testing for backend services and APIs"
+            },
+            "oauth": {
+                "label": "OAuth",
+                "desc": "Secure authentication and authorization flows"
+            },
+            "standards": {
+                "label": "FHIR / HL7 / HIPAA",
+                "desc": "Healthcare data interoperability and compliance standards"
+            },
+            "html": {
+                "label": "HTML",
+                "desc": "Semantic markup for accessible web pages"
+            },
+            "css": {
+                "label": "CSS",
+                "desc": "Styling and responsive layouts"
+            },
+            "javascript": {
+                "label": "JavaScript",
+                "desc": "Client-side scripting and interactivity"
+            },
+            "react": {
+                "label": "React",
+                "desc": "Building component-based user interfaces"
+            },
+            "tailwind": {
+                "label": "Tailwind CSS",
+                "desc": "Utility-first styling for fast, consistent UI"
+            },
+            "docker": {
+                "label": "Docker",
+                "desc": "Containerizing services for consistent deployments"
+            },
+            "aws": {
+                "label": "AWS",
+                "desc": "Led AWS infrastructure integration for scalable deployments"
+            },
+            "terraform": {
+                "label": "Terraform",
+                "desc": "Infrastructure as code for reproducible cloud environments"
+            },
+            "cicd": {
+                "label": "CI/CD",
+                "desc": "Automated build, test, and deployment pipelines"
+            },
+            "github": {
+                "label": "GitHub",
+                "desc": "Version control, code review, and collaboration"
+            },
+            "pc": {
+                "label": "PC Support",
+                "desc": "Hardware and software troubleshooting"
+            },
+            "network": {
+                "label": "Networking",
+                "desc": "Configuring and maintaining network infrastructure"
+            },
+            "security": {
+                "label": "Security",
+                "desc": "Applying security best practices across systems"
+            },
+            "support": {
+                "label": "IT Support",
+                "desc": "Operational support and issue resolution"
+            },
+            "leadership": {
+                "label": "Team Leadership",
+                "desc": "Managing and mentoring a development team"
+            }
+        }
     },
-    "projects":{
-        "my":"My",
+    "projects": {
+        "my": "My",
         "projects": "Projects",
-        "latest":"These are my latest projects."
+        "latest": "These are my latest projects.",
+        "booking": "Event Booking Web App",
+        "medical": "Medical ERM App",
+        "spa": "Medical Spa Website",
+        "tournaments": "Local Tournament Administration",
+        "cooking": "Still cooking"
     },
-    "contact":{
-        "contact":"Contact ",
+    "contact": {
+        "contact": "Contact ",
         "me": "Me",
-        "work":"Let's work together!",
-        "name":"Full name...",
-        "message":"Message...",
-        "submit":"Enviar"
+        "work": "Let's work together!",
+        "name": "Full name",
+        "message": "Message",
+        "submit": "Send",
+        "email": "Email",
+        "getInTouch": "Get in Touch"
     },
-    "studies":{
-        "engineer":"Computing Engineer (2021)",
-        "tech":"Computing Techinian (2015)"
+    "studies": {
+        "engineer": "Computing Systems Engineering",
+        "tech": "Computing Technician"
     },
-    "experience":{
-        "work":"Work",
-        "experience":"Experience",
-        "journey":"My professional journey and career history",
-        "responsibilities":"Key Responsibilities",
-        "fulltime":"Full Time",
-        "selfemployed":"Self-Employed",
-        "temporary":"Temporary",
-        "internship":"Internship"
+    "experience": {
+        "work": "Work",
+        "experience": "Experience",
+        "journey": "My professional journey and career history",
+        "responsibilities": "Key Responsibilities",
+        "fulltime": "Full Time",
+        "selfemployed": "Self-Employed",
+        "temporary": "Temporary",
+        "internship": "Internship"
     },
-    "buttons":{
-        "viewlive":"View Live",
-        "github":"GitHub"
+    "buttons": {
+        "viewlive": "View Live",
+        "github": "GitHub"
     },
     "easterEgg": {
         "header": "easter egg — dodge the bugs",
@@ -103,6 +236,29 @@
             "Stack overflow: too many bugs",
             "Infinite loop of regret",
             "TODO: fix this before the demo"
-        ]
+        ],
+        "moveLeft": "Move left",
+        "moveRight": "Move right",
+        "priority": "Priority"
+    },
+    "language": {
+        "prompt": "Choose your preferred language"
+    },
+    "courses": {
+        "view": "View certificate →",
+        "cs50x": "Computer Science CS50x",
+        "cs50p": "Introduction to Python CS50",
+        "meta": "Backend Development",
+        "ibmFullstack": "Full-Stack Software Development",
+        "google": "IT Support",
+        "aws": "Containerized Applications on AWS",
+        "ibmData": "Introduction to Data Engineering"
+    },
+    "github": {
+        "title": "GitHub Activity",
+        "year": "{{count}} contributions in the last year",
+        "sixMonths": "{{count}} contributions in the last 6 months",
+        "less": "Less",
+        "more": "More"
     }
 }

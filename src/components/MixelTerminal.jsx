@@ -70,6 +70,9 @@ const MixelTerminal = ({ onClose }) => {
 
     return (
         <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="MIXEL terminal"
             className="flex fixed inset-0 z-[100] justify-center items-start p-4 bg-black md:p-10"
             onClick={() => (phase === 'intro' ? enterTerminal() : inputRef.current?.focus())}
         >
@@ -78,16 +81,16 @@ const MixelTerminal = ({ onClose }) => {
                     <>
                         <p>
                             <span className="text-red-500">guest@mixel</span>
-                            <span className="text-white/40">:~$ </span>
+                            <span className="text-white/60">:~$ </span>
                             sudo mixel
                             <span className="inline-block w-[1ch] terminal-cursor">|</span>
                         </p>
-                        <p className="mt-3 text-xs text-white/30">Press Enter or tap the screen to continue</p>
+                        <p className="mt-3 text-sm text-white/70">Press Enter or tap the screen to continue</p>
                     </>
                 ) : (
                     <>
                         {history.map((line, idx) => (
-                            <div key={idx} className={line.type === 'output' ? 'text-white/60' : 'text-white'}>
+                            <div key={idx} className={line.type === 'output' ? 'text-white/70' : 'text-white'}>
                                 {line.type === 'input' && <span className="text-red-500">guest@mixel:~$ </span>}
                                 {line.text}
                             </div>
@@ -98,7 +101,8 @@ const MixelTerminal = ({ onClose }) => {
                                 ref={inputRef}
                                 value={input}
                                 onChange={(e) => setInput(e.target.value)}
-                                className="flex-1 text-white bg-transparent border-none outline-none"
+                                aria-label="Terminal command"
+                                className="flex-1 text-base text-white bg-transparent border-none outline-none"
                                 autoFocus
                                 spellCheck={false}
                                 autoComplete="off"
@@ -111,7 +115,8 @@ const MixelTerminal = ({ onClose }) => {
 
             <button
                 onClick={(e) => { e.stopPropagation(); onClose() }}
-                className="absolute top-4 right-4 text-lg leading-none text-white/40 bg-transparent border-none hover:text-white transition-colors"
+                aria-label="Close terminal"
+                className="absolute top-2 right-2 w-11 h-11 text-lg leading-none text-white/70 bg-transparent border-none hover:text-white transition-colors"
             >
                 ✕
             </button>

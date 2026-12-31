@@ -11,106 +11,112 @@ import { useTranslation } from 'react-i18next';
 
 const groups = [
   {
-    label: "Backend",
+    id: "backend",
+    strong: true,
     skills: [
-      { id: "python",    icon: IoLogoPython,  label: "Python",       strong: true, desc: "Primary language for backend services and automation" },
-      { id: "django",    icon: SiDjango,      label: "Django",       strong: true, desc: "Core framework for building microservices and business logic" },
-      { id: "fastapi",   icon: SiFastapi,     label: "FastAPI",      strong: true, desc: "Used to build a gateway unifying service communication" },
-      { id: "apis",      icon: TbApi,         label: "REST APIs",    strong: true, desc: "Designing and consuming RESTful APIs across services" },
-      { id: "microsvcs", icon: TbHierarchy,   label: "Microservices",strong: true, desc: "Architecting decoupled, independently deployable services" },
-      { id: "databases", icon: FaDatabase,    label: "Databases",    strong: true, desc: "Relational data modeling and query optimization" },
-      { id: "ai",        icon: SiChatbot,     label: "AI Integration", strong: true, desc: "Directed an AI-powered chatbot with call handling capabilities" },
-      { id: "elevenlabs",icon: SiElevenlabs,  label: "ElevenLabs",   strong: true, desc: "Voice AI used to power conversational call handling" },
-      { id: "redis",     icon: SiRedis,       label: "Redis",        strong: true, desc: "Caching and message brokering for background tasks" },
-      { id: "celery",    icon: SiCelery,      label: "Celery",       strong: true, desc: "Asynchronous task queues for background processing" },
-      { id: "pytest",    icon: SiPytest,      label: "Pytest",       strong: true, desc: "Automated testing for backend services and APIs" },
-      { id: "oauth",     icon: MdLockPerson,  label: "OAuth",        strong: true, desc: "Secure authentication and authorization flows" },
-      { id: "standards", icon: MdHealthAndSafety, label: "FHIR / HL7 / HIPAA", strong: true, desc: "Healthcare data interoperability and compliance standards" },
+      { id: "python",    icon: IoLogoPython },
+      { id: "django",    icon: SiDjango },
+      { id: "fastapi",   icon: SiFastapi },
+      { id: "apis",      icon: TbApi },
+      { id: "microsvcs", icon: TbHierarchy },
+      { id: "databases", icon: FaDatabase },
+      { id: "ai",        icon: SiChatbot },
+      { id: "elevenlabs",icon: SiElevenlabs },
+      { id: "redis",     icon: SiRedis },
+      { id: "celery",    icon: SiCelery },
+      { id: "pytest",    icon: SiPytest },
+      { id: "oauth",     icon: MdLockPerson },
+      { id: "standards", icon: MdHealthAndSafety },
     ]
   },
   {
-    label: "Frontend",
+    id: "frontend",
     skills: [
-      { id: "html",       icon: IoLogoHtml5,     label: "HTML",        desc: "Semantic markup for accessible web pages" },
-      { id: "css",        icon: IoLogoCss3,      label: "CSS",         desc: "Styling and responsive layouts" },
-      { id: "javascript", icon: IoLogoJavascript,label: "JavaScript",  desc: "Client-side scripting and interactivity" },
-      { id: "react",      icon: SiReact,         label: "React",       desc: "Building component-based user interfaces" },
-      { id: "tailwind",   icon: SiTailwindcss,   label: "Tailwind CSS",desc: "Utility-first styling for fast, consistent UI" },
+      { id: "html",       icon: IoLogoHtml5 },
+      { id: "css",        icon: IoLogoCss3 },
+      { id: "javascript", icon: IoLogoJavascript },
+      { id: "react",      icon: SiReact },
+      { id: "tailwind",   icon: SiTailwindcss },
     ]
   },
   {
-    label: "DevOps & Cloud",
+    id: "devops",
     skills: [
-      { id: "docker",    icon: SiDocker,     label: "Docker",     desc: "Containerizing services for consistent deployments" },
-      { id: "aws",       icon: FaAws,        label: "AWS",        desc: "Led AWS infrastructure integration for scalable deployments" },
-      { id: "terraform", icon: SiTerraform,  label: "Terraform",  desc: "Infrastructure as code for reproducible cloud environments" },
-      { id: "cicd",      icon: TbInfinity,   label: "CI/CD",      desc: "Automated build, test, and deployment pipelines" },
-      { id: "github",    icon: IoLogoGithub, label: "GitHub",     desc: "Version control, code review, and collaboration" },
+      { id: "docker",    icon: SiDocker },
+      { id: "aws",       icon: FaAws },
+      { id: "terraform", icon: SiTerraform },
+      { id: "cicd",      icon: TbInfinity },
+      { id: "github",    icon: IoLogoGithub },
     ]
   },
   {
-    label: "IT & Support",
+    id: "it",
     skills: [
-      { id: "pc",       icon: HiComputerDesktop, label: "PC Support", desc: "Hardware and software troubleshooting" },
-      { id: "network",  icon: MdNetworkWifi3Bar, label: "Networking", desc: "Configuring and maintaining network infrastructure" },
-      { id: "security", icon: MdOutlineSecurity, label: "Security",   desc: "Applying security best practices across systems" },
-      { id: "support",  icon: BiSupport,         label: "IT Support", desc: "Operational support and issue resolution" },
-      { id: "leadership", icon: MdGroups,        label: "Team Leadership", desc: "Managing and mentoring a development team" },
+      { id: "pc",       icon: HiComputerDesktop },
+      { id: "network",  icon: MdNetworkWifi3Bar },
+      { id: "security", icon: MdOutlineSecurity },
+      { id: "support",  icon: BiSupport },
+      { id: "leadership", icon: MdGroups },
     ]
   },
 ]
 
-const SkillChip = ({ id, icon: Icon, label, strong, desc }) => (
-  <div
-    data-tooltip-id={id}
-    data-tooltip-content={desc || label}
-    className={`relative flex flex-col items-center justify-center gap-2 p-4 cursor-default group rounded-lg border transition-colors duration-150
-      ${strong
-        ? 'bg-red-500/[0.06] border-red-500/20 hover:border-red-500/40'
-        : 'bg-[#252525] border-white/[0.08] hover:border-red-500/30'
-      }`}
-  >
-    {strong && (
-      <span className="absolute -top-2 left-1/2 -translate-x-1/2 px-2 py-0.5 text-[8px] font-semibold uppercase tracking-wider text-red-400 bg-[#1e1e1e] border border-red-500/30 rounded-full whitespace-nowrap">
-        strongest
+const SkillChip = ({ id, icon: Icon, strong }) => {
+  const { t } = useTranslation("global")
+  return (
+    <li
+      data-tooltip-id={id}
+      data-tooltip-content={t(`skills.items.${id}.desc`)}
+      className={`flex items-center gap-2 px-3 py-2 cursor-default group rounded-lg border transition-colors duration-150 sm:flex-col sm:justify-center sm:px-2 sm:py-4
+        ${strong
+          ? 'bg-red-500/[0.06] border-red-500/20 hover:border-red-500/40'
+          : 'bg-[#252525] border-white/[0.08] hover:border-red-500/30'
+        }`}
+    >
+      <Icon aria-hidden="true" className={`text-xl sm:text-3xl transition-colors duration-150 group-hover:text-red-400 ${strong ? 'text-red-400/80' : 'text-white/70'}`} />
+      <span className="text-sm sm:text-xs text-white/70 group-hover:text-white transition-colors duration-150 text-center leading-tight">
+        {t(`skills.items.${id}.label`)}
       </span>
-    )}
-    <Icon className={`text-3xl transition-colors duration-150 ${strong ? 'text-red-400/70 group-hover:text-red-400' : 'text-white/60 group-hover:text-red-400'}`} />
-    <span className="text-[10px] text-white/30 group-hover:text-white/60 transition-colors duration-150 text-center leading-tight">
-      {label}
-    </span>
-    <Tooltip id={id} className="!max-w-[220px] !text-center" />
-  </div>
-)
+      <Tooltip id={id} className="!max-w-[220px] !text-center" />
+    </li>
+  )
+}
 
 const Skills = () => {
   const { t } = useTranslation("global")
   return (
-    <div id="skills" className="px-6 py-16 mx-auto max-w-7xl">
+    <section id="skills" aria-labelledby="skills-title" className="px-6 py-16 mx-auto max-w-7xl">
 
-      <p className='mb-2 text-[10px] font-medium text-white/30 uppercase tracking-[0.2em]'>skills — frame</p>
+      <p aria-hidden="true" className='mb-2 text-xs font-medium text-white/50 uppercase tracking-[0.2em]'>skills — frame</p>
       <div className="figma-frame p-6 md:p-8 space-y-8">
         <div className="flex items-center gap-2">
-          <span className="text-xs font-semibold text-white/50 uppercase tracking-[0.15em]">
+          <h2 id="skills-title" className="text-sm font-semibold text-white/70 uppercase tracking-[0.15em]">
             {t("skills.my")} {t("skills.skills")}
-          </span>
+          </h2>
           <div className="flex-1 h-px bg-white/[0.06]"></div>
         </div>
 
         {groups.map((group) => (
-          <div key={group.label}>
-            <p className="text-[10px] font-medium text-white/25 uppercase tracking-[0.2em] mb-4">
-              {group.label}
-            </p>
-            <div className="grid grid-cols-4 gap-4 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8">
-              {group.skills.map((skill) => (
-                <SkillChip key={skill.id} {...skill} />
-              ))}
+          <div key={group.id}>
+            <div className="flex items-center gap-3 mb-4">
+              <h3 className="text-xs font-medium text-white/60 uppercase tracking-[0.2em]">
+                {t(`skills.groups.${group.id}`)}
+              </h3>
+              {group.strong && (
+                <span className="px-2 py-0.5 text-xs font-semibold text-red-400 border border-red-500/30 rounded-full">
+                  {t("skills.strongest")}
+                </span>
+              )}
             </div>
+            <ul className="flex flex-wrap gap-2 p-0 m-0 list-none sm:grid sm:grid-cols-4 sm:gap-4 md:grid-cols-6 lg:grid-cols-8">
+              {group.skills.map((skill) => (
+                <SkillChip key={skill.id} strong={group.strong} {...skill} />
+              ))}
+            </ul>
           </div>
         ))}
       </div>
-    </div>
+    </section>
   )
 }
 

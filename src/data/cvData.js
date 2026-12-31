@@ -18,6 +18,9 @@ const cvData = {
     experience: [
       {
         company: "Centra Med",
+        type: "fulltime",
+        current: true,
+        description: "Leading backend development for an administrative medical management web application built to FHIR, HL7, and HIPAA standards.",
         role: "Backend Development / Team Lead (Python / Django / FastAPI)",
         location: "Guadalajara, Jalisco, México",
         period: "Mar 2025 – Present",
@@ -31,6 +34,9 @@ const cvData = {
       },
       {
         company: "Terraza Pineda",
+        type: "selfemployed",
+        current: true,
+        description: "Event management and business administration.",
         role: "General Director",
         location: "Guadalajara, Jalisco, México",
         period: "2022 – Present",
@@ -38,6 +44,9 @@ const cvData = {
       },
       {
         company: "Hospital Civil de Guadalajara",
+        type: "temporary",
+        current: false,
+        description: "Software development and database management for hospital systems.",
         role: "Junior Software Engineer",
         location: "Guadalajara, Jalisco, México",
         period: "Jan 2021 – Oct 2021",
@@ -45,6 +54,9 @@ const cvData = {
       },
       {
         company: "Biblioteca Pública del Estado Juan José Arreola",
+        type: "internship",
+        current: false,
+        description: "Web development and database management for public library systems.",
         role: "University Intern",
         location: "Zapopan, Jalisco, México",
         period: "2020",
@@ -99,6 +111,9 @@ const cvData = {
     experience: [
       {
         company: "Centra Med",
+        type: "fulltime",
+        current: true,
+        description: "Liderazgo del desarrollo backend de una aplicación web de gestión médica administrativa construida bajo los estándares FHIR, HL7 y HIPAA.",
         role: "Desarrollo Backend / Líder de Equipo (Python / Django / FastAPI)",
         location: "Guadalajara, Jalisco, México",
         period: "Mar 2025 – Presente",
@@ -112,6 +127,9 @@ const cvData = {
       },
       {
         company: "Terraza Pineda",
+        type: "selfemployed",
+        current: true,
+        description: "Gestión de eventos y administración de negocios.",
         role: "Director General",
         location: "Guadalajara, Jalisco, México",
         period: "2022 – Presente",
@@ -119,6 +137,9 @@ const cvData = {
       },
       {
         company: "Hospital Civil de Guadalajara",
+        type: "temporary",
+        current: false,
+        description: "Desarrollo de software y administración de bases de datos para sistemas hospitalarios.",
         role: "Ingeniero de Software Junior",
         location: "Guadalajara, Jalisco, México",
         period: "Ene 2021 – Oct 2021",
@@ -126,6 +147,9 @@ const cvData = {
       },
       {
         company: "Biblioteca Pública del Estado Juan José Arreola",
+        type: "internship",
+        current: false,
+        description: "Desarrollo web y administración de bases de datos para sistemas de bibliotecas públicas.",
         role: "Interno Universitario",
         location: "Zapopan, Jalisco, México",
         period: "2020",

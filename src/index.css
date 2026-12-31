@@ -15,6 +15,22 @@ body {
   color: #ffffff;
 }
 
+@layer base {
+  :focus-visible {
+    outline: 2px solid #f87171;
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}
+
 .primary-color {
   background-image: linear-gradient(to right, #ef4444, #b91c1c);
   -webkit-background-clip: text;

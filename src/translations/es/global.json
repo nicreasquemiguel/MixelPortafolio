@@ -4,46 +4,179 @@
         "about": "Sobre",
         "skills": "Habilidades",
         "projects": "Proyectos",
-        "contact": "Contacto "
+        "contact": "Contacto ",
+        "experience": "Experiencia",
+        "openMenu": "Abrir menú",
+        "menu": "Menú",
+        "changeLanguage": "Cambiar idioma",
+        "openTerminal": "MIXEL, abrir terminal",
+        "close": "Cerrar"
     },
     "hero": {
         "download": "Descargar CV",
         "hello": "Hola! ",
         "working": "trabajo lo siguiente...",
         "iam": "Soy ",
-        "cvToast": "¡Listo! Tu CV en PDF se generó dinámicamente en español a partir de los datos en vivo de este sitio."
+        "cvToast": "¡Listo! Tu CV en PDF se generó dinámicamente en español a partir de los datos en vivo de este sitio.",
+        "photo": "Ilustración de Miguel Pineda"
     },
     "about": {
         "title": "Sobre ",
         "paragraph": "Desarrollador de software integral con experiencia en desarrollo backend con Python/Django, sólido conocimiento de tecnologías frontend y un enfoque orientado al diseño para crear experiencias digitales intuitivas. Además, cuenta con amplia experiencia en soporte de TI y una capacidad comprobada para resolver problemas y optimizar operaciones.",
         "studies": "Estudios (2)",
-        "courses": "Cursos (5)",
-        "uvm": "Universidad del ",
-        "uvm-dip": "Ingenieria de Sistemas (2021)",
-        "udg": "Universidad del ",
-        "udg-dip": "Técnica en Informatica (2015)"
+        "courses": "Cursos (7)",
+        "photo": "Ilustración de Miguel trabajando en una laptop",
+        "graduation": "Ilustración de Miguel en su graduación"
     },
     "skills": {
         "my": "Mis",
         "skills": "Habilidades",
-        "tech": "Mis techs más fuertes."
+        "tech": "Mis techs más fuertes.",
+        "strongest": "Mi fuerte",
+        "groups": {
+            "backend": "Backend",
+            "frontend": "Frontend",
+            "devops": "DevOps y Cloud",
+            "it": "TI y Soporte"
+        },
+        "items": {
+            "python": {
+                "label": "Python",
+                "desc": "Lenguaje principal para servicios backend y automatización"
+            },
+            "django": {
+                "label": "Django",
+                "desc": "Framework principal para construir microservicios y lógica de negocio"
+            },
+            "fastapi": {
+                "label": "FastAPI",
+                "desc": "Usado para construir un gateway que unifica la comunicación entre servicios"
+            },
+            "apis": {
+                "label": "APIs REST",
+                "desc": "Diseño y consumo de APIs RESTful entre servicios"
+            },
+            "microsvcs": {
+                "label": "Microservicios",
+                "desc": "Arquitectura de servicios desacoplados y desplegables de forma independiente"
+            },
+            "databases": {
+                "label": "Bases de datos",
+                "desc": "Modelado de datos relacionales y optimización de consultas"
+            },
+            "ai": {
+                "label": "Integración de IA",
+                "desc": "Dirección de un chatbot con IA con capacidad de atención de llamadas"
+            },
+            "elevenlabs": {
+                "label": "ElevenLabs",
+                "desc": "IA de voz para la atención conversacional de llamadas"
+            },
+            "redis": {
+                "label": "Redis",
+                "desc": "Caché y mensajería para tareas en segundo plano"
+            },
+            "celery": {
+                "label": "Celery",
+                "desc": "Colas de tareas asíncronas para procesamiento en segundo plano"
+            },
+            "pytest": {
+                "label": "Pytest",
+                "desc": "Pruebas automatizadas para servicios backend y APIs"
+            },
+            "oauth": {
+                "label": "OAuth",
+                "desc": "Flujos seguros de autenticación y autorización"
+            },
+            "standards": {
+                "label": "FHIR / HL7 / HIPAA",
+                "desc": "Estándares de interoperabilidad y cumplimiento para datos de salud"
+            },
+            "html": {
+                "label": "HTML",
+                "desc": "Marcado semántico para páginas web accesibles"
+            },
+            "css": {
+                "label": "CSS",
+                "desc": "Estilos y diseños responsivos"
+            },
+            "javascript": {
+                "label": "JavaScript",
+                "desc": "Programación del lado del cliente e interactividad"
+            },
+            "react": {
+                "label": "React",
+                "desc": "Construcción de interfaces basadas en componentes"
+            },
+            "tailwind": {
+                "label": "Tailwind CSS",
+                "desc": "Estilos con clases de utilidad para interfaces rápidas y consistentes"
+            },
+            "docker": {
+                "label": "Docker",
+                "desc": "Contenedores para despliegues consistentes"
+            },
+            "aws": {
+                "label": "AWS",
+                "desc": "Liderazgo de la integración de infraestructura en AWS para despliegues escalables"
+            },
+            "terraform": {
+                "label": "Terraform",
+                "desc": "Infraestructura como código para entornos en la nube reproducibles"
+            },
+            "cicd": {
+                "label": "CI/CD",
+                "desc": "Pipelines automatizados de build, pruebas y despliegue"
+            },
+            "github": {
+                "label": "GitHub",
+                "desc": "Control de versiones, revisión de código y colaboración"
+            },
+            "pc": {
+                "label": "Soporte a PC",
+                "desc": "Solución de problemas de hardware y software"
+            },
+            "network": {
+                "label": "Redes",
+                "desc": "Configuración y mantenimiento de infraestructura de red"
+            },
+            "security": {
+                "label": "Seguridad",
+                "desc": "Aplicación de buenas prácticas de seguridad en los sistemas"
+            },
+            "support": {
+                "label": "Soporte de TI",
+                "desc": "Soporte operativo y resolución de incidencias"
+            },
+            "leadership": {
+                "label": "Liderazgo de equipo",
+                "desc": "Gestión y mentoría de un equipo de desarrollo"
+            }
+        }
     },
     "projects": {
         "my": "Mis",
         "projects": "Proyectos",
-        "latest": "Estos son mis ultimos proyectos."
+        "latest": "Estos son mis últimos proyectos.",
+        "booking": "App Web de Reservación de Eventos",
+        "medical": "App Médica ERM",
+        "spa": "Sitio Web de Spa Médico",
+        "tournaments": "Administración de Torneos Locales",
+        "cooking": "Aún en el horno"
     },
     "contact": {
-        "contact": "Comunicate ",
-        "me": "conmingo",
+        "contact": "Comunícate ",
+        "me": "conmigo",
         "work": "¡Trabajemos juntos!",
-        "name": "Nombre completo...",
-        "message": "Mensaje...",
-        "submit": "Enviar"
+        "name": "Nombre completo",
+        "message": "Mensaje",
+        "submit": "Enviar",
+        "email": "Correo electrónico",
+        "getInTouch": "Ponte en Contacto"
     },
     "studies": {
-        "engineer": "Ingenieria de Sistemas (2021)",
-        "tech": "Técnica en Informatica (2015)"
+        "engineer": "Ingeniería en Sistemas Computacionales",
+        "tech": "Técnico en Informática"
     },
     "experience": {
         "work": "Experiencia",
@@ -103,6 +236,29 @@
             "Desbordamiento de pila: demasiados bugs",
             "Bucle infinito de arrepentimiento",
             "TODO: arreglar esto antes de la demo"
-        ]
+        ],
+        "moveLeft": "Mover a la izquierda",
+        "moveRight": "Mover a la derecha",
+        "priority": "Prioridad"
+    },
+    "language": {
+        "prompt": "Elige tu idioma preferido"
+    },
+    "courses": {
+        "view": "Ver certificado →",
+        "cs50x": "Ciencias de la Computación CS50x",
+        "cs50p": "Introducción a Python CS50",
+        "meta": "Desarrollo Backend",
+        "ibmFullstack": "Desarrollo de Software Full-Stack",
+        "google": "Soporte de TI",
+        "aws": "Aplicaciones Contenerizadas en AWS",
+        "ibmData": "Introducción a la Ingeniería de Datos"
+    },
+    "github": {
+        "title": "Actividad en GitHub",
+        "year": "{{count}} contribuciones en el último año",
+        "sixMonths": "{{count}} contribuciones en 6 meses",
+        "less": "Menos",
+        "more": "Más"
     }
 }

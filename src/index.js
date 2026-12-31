@@ -8,11 +8,14 @@ import global_es from './translations/es/global.json'
 import i18next from 'i18next';
 
 import { I18nextProvider } from 'react-i18next';
+import { getSavedLanguage } from './utils/language';
 
+// Keep <html lang> in step so screen readers use the right pronunciation
+i18next.on('languageChanged', (lang) => { document.documentElement.lang = lang })
 
 i18next.init({
   interpolation: {escapeValue: false},
-  lng: 'en',
+  lng: getSavedLanguage() || 'en',
   resources: {
     en: {
       global: global_en

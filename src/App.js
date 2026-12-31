@@ -17,15 +17,15 @@ function App() {
   return (
     <div className="pt-12">
       <Navbar/>
-      <Hero/>
-      <About/>
-      <Skills/>
-      <GitHubActivity/>
-      <Experience/>
-      <Work/>
-
-
-      <ContactMe/>
+      <main>
+        <Hero/>
+        <About/>
+        <Skills/>
+        <GitHubActivity/>
+        <Experience/>
+        <Work/>
+        <ContactMe/>
+      </main>
       <Footer/>
       <EasterEgg/>
     </div>

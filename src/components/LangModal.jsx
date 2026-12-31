@@ -1,47 +1,44 @@
 import React from 'react'
 import Modal from './Modal'
 import { useTranslation } from 'react-i18next'
+import { saveLanguage } from '../utils/language'
 
-const LangModal = ({open = true, setOpen}) => {
-    const {i18n} = useTranslation("global")
+const LANGUAGES = [
+  { code: 'en', label: 'English' },
+  { code: 'es', label: 'Español' },
+]
 
-    const handleChangeLanguage = (lang) => {
-        i18n.changeLanguage(lang)
-    }
+const LangModal = ({ open, onClose }) => {
+  const { t, i18n } = useTranslation("global")
+
+  // Closing without choosing keeps the current language, and we don't ask again
+  const choose = (lang) => {
+    i18n.changeLanguage(lang)
+    saveLanguage(lang)
+    onClose()
+  }
+
   return (
-    <div>      
-        
-    <Modal open={open} onClose={setOpen}>
-    <div className="text-center w-56 z-50">
-
-      <div className="mx-auto my-4 w-48">
-        <h3 className="text-lg font-black text-white">English / Español?</h3>
-        <p className="text-sm text-gray-500">
-          Choose your preffered language...<br/>
-        </p>
-        
+    <Modal open={open} onClose={() => choose(i18n.language)} labelledBy="lang-title">
+      <div className="w-56 text-center">
+        <div className="mx-auto mt-6 mb-4">
+          <h2 id="lang-title" className="text-lg font-black text-white">English / Español?</h2>
+          <p className="text-sm text-white/70">{t("language.prompt")}</p>
+        </div>
+        <div className="flex gap-4">
+          {LANGUAGES.map(({ code, label }) => (
+            <button
+              key={code}
+              lang={code}
+              onClick={() => choose(code)}
+              className="w-full font-bold text-white rounded-xl border-none h-[45px] bg-slate-900/40 hover:bg-slate-900/70"
+            >
+              {label}
+            </button>
+          ))}
+        </div>
       </div>
-      <div className="flex gap-4">
-        <button 
-            className="btn bg-slate-900/40 hover:bg-slate-900/70 hover:text-white rounded-xl text-white font-bold h-[45px] border-none w-full"
-            onClick={()=>{
-                handleChangeLanguage("en")
-                setOpen(false)    
-            }}>
-            English</button>
-        <button
-          className="bg-slate-900/40 hover:bg-slate-900/70 hover:text-white rounded-xl text-white font-bold h-[45px] border-none w-full"
-          onClick={()=>{
-            handleChangeLanguage("es")
-            setOpen(false)    
-        }}
-        >
-          Español
-        </button>
-      </div>
-    </div>
-      </Modal>
-    </div>
+    </Modal>
   )
 }
 

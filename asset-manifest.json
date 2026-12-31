@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/static/css/main.d645dc4d.css",
-    "main.js": "/static/js/main.f92404f3.js",
+    "main.css": "/static/css/main.a6f933d4.css",
+    "main.js": "/static/js/main.a74a5ab9.js",
     "static/js/270.eb95546f.chunk.js": "/static/js/270.eb95546f.chunk.js",
     "static/js/123.ae87525c.chunk.js": "/static/js/123.ae87525c.chunk.js",
     "static/js/239.d8d7502d.chunk.js": "/static/js/239.d8d7502d.chunk.js",
@@ -13,6 +13,8 @@
     "static/media/terraza-pineda.webp": "/static/media/terraza-pineda.da12338197e2503261a1.webp",
     "static/media/graduado.webp": "/static/media/graduado.3bd1f69a60fbb61adefd.webp",
     "static/media/harvard.webp": "/static/media/harvard.e4d791061c5aac7eabc7.webp",
+    "static/media/real-madrid.webp": "/static/media/real-madrid.2d67190ddb9bc5dd9aea.webp",
+    "static/media/chivas.webp": "/static/media/chivas.9328c6d67bf247d5befc.webp",
     "static/media/udg.webp": "/static/media/udg.7dbfae0d330348829641.webp",
     "static/media/uvm.webp": "/static/media/uvm.d5070a62da090956c607.webp",
     "static/media/trofi.webp": "/static/media/trofi.8d76ef090fe02c11212f.webp",
@@ -21,8 +23,8 @@
     "static/media/aws.svg": "/static/media/aws.cc38dbe9487d55943d42132de41bbf53.svg",
     "static/media/ibm.webp": "/static/media/ibm.5961a9794dafe37219a3.webp",
     "index.html": "/index.html",
-    "main.d645dc4d.css.map": "/static/css/main.d645dc4d.css.map",
-    "main.f92404f3.js.map": "/static/js/main.f92404f3.js.map",
+    "main.a6f933d4.css.map": "/static/css/main.a6f933d4.css.map",
+    "main.a74a5ab9.js.map": "/static/js/main.a74a5ab9.js.map",
     "270.eb95546f.chunk.js.map": "/static/js/270.eb95546f.chunk.js.map",
     "123.ae87525c.chunk.js.map": "/static/js/123.ae87525c.chunk.js.map",
     "239.d8d7502d.chunk.js.map": "/static/js/239.d8d7502d.chunk.js.map",
@@ -31,7 +33,7 @@
     "389.9d882bb4.chunk.js.map": "/static/js/389.9d882bb4.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.d645dc4d.css",
-    "static/js/main.f92404f3.js"
+    "static/css/main.a6f933d4.css",
+    "static/js/main.a74a5ab9.js"
   ]
 }

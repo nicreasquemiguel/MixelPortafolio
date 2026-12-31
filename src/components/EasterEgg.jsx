@@ -1,12 +1,13 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import beer from '../games/beer'
+import pour from '../games/pour'
 import soccer from '../games/soccer'
 import { HEIGHT, WIDTH } from '../games/shared'
 import useDialog from '../hooks/useDialog'
 import { OPEN_GAME } from '../utils/openGame'
 
-const GAMES = { soccer, beer }
+const GAMES = { soccer, beer, pour }
 
 const KONAMI_SEQUENCE = [
     'ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown',
@@ -23,7 +24,7 @@ const CANVAS_BOX = {
 // Sharp on high-density screens
 const SCALE = Math.min(3, window.devicePixelRatio || 1)
 
-// Window, start screen and score screen shared by both games
+// Window, start screen and score screen shared by all the games
 const GameDialog = ({ game, onClose }) => {
     const { t } = useTranslation('global')
     const text = (key, options) => t(`easterEgg.${game.id}.${key}`, options)
@@ -106,20 +107,29 @@ const GameDialog = ({ game, onClose }) => {
             if (e.key === 'ArrowLeft') keysRef.current.left = true
             if (e.key === 'ArrowRight') keysRef.current.right = true
             // Let the buttons and the name field handle their own Enter and Space
-            if ((e.key !== 'Enter' && e.key !== ' ') || e.repeat || e.target.closest?.('button, input, select')) return
+            if ((e.key !== 'Enter' && e.key !== ' ') || e.target.closest?.('button, input, select')) return
             e.preventDefault()
-            if (status === 'playing') game.shoot?.(stateRef.current)
+            if (e.repeat) return
+            if (status === 'playing') game.press?.(stateRef.current)
             else latest.current.startGame()
         }
         const handleKeyUp = (e) => {
             if (e.key === 'ArrowLeft') keysRef.current.left = false
             if (e.key === 'ArrowRight') keysRef.current.right = false
+            if (e.key === 'Enter' || e.key === ' ') release()
         }
+        const release = () => game.release?.(stateRef.current)
         window.addEventListener('keydown', handleKeyDown)
         window.addEventListener('keyup', handleKeyUp)
+        window.addEventListener('pointerup', release)
+        window.addEventListener('pointercancel', release)
+        window.addEventListener('blur', release)
         return () => {
             window.removeEventListener('keydown', handleKeyDown)
             window.removeEventListener('keyup', handleKeyUp)
+            window.removeEventListener('pointerup', release)
+            window.removeEventListener('pointercancel', release)
+            window.removeEventListener('blur', release)
         }
     }, [status, game])
 
@@ -127,12 +137,12 @@ const GameDialog = ({ game, onClose }) => {
     const handlePointerMove = (e) => {
         if (status !== 'playing') return
         const box = e.currentTarget.getBoundingClientRect()
-        game.point(stateRef.current, (e.clientX - box.left) * (WIDTH / box.width))
+        game.point?.(stateRef.current, (e.clientX - box.left) * (WIDTH / box.width))
     }
     const handlePointerDown = (e) => {
-        if (status !== 'playing') return
+        if (status !== 'playing' || e.button !== 0) return
         handlePointerMove(e)
-        game.shoot?.(stateRef.current)
+        game.press?.(stateRef.current)
     }
 
     return (
@@ -144,7 +154,7 @@ const GameDialog = ({ game, onClose }) => {
                 </div>
 
                 <div className="overflow-hidden relative mx-auto rounded-lg border border-paper/[0.08]" style={CANVAS_BOX}>
-                    <canvas ref={canvasRef} width={WIDTH * SCALE} height={HEIGHT * SCALE} onPointerDown={handlePointerDown} onPointerMove={handlePointerMove} className="block w-full h-full touch-none" />
+                    <canvas ref={canvasRef} width={WIDTH * SCALE} height={HEIGHT * SCALE} onPointerDown={handlePointerDown} onPointerMove={handlePointerMove} onContextMenu={(e) => e.preventDefault()} className="block w-full h-full select-none touch-none [-webkit-touch-callout:none]" />
 
                     {status !== 'playing' && (
                         <div className="flex absolute inset-0 flex-col gap-3 justify-center items-center text-center bg-black/70">
@@ -253,7 +263,7 @@ const GameDialog = ({ game, onClose }) => {
     )
 }
 
-// The Konami code opens the soccer game. The terminal opens either one.
+// The Konami code opens the soccer game. The terminal opens any of them.
 const EasterEgg = () => {
     const [gameId, setGameId] = useState(null)
     const progressRef = useRef(0)

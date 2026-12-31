@@ -109,7 +109,7 @@ const soccer = {
 
   point: (state, x) => { if (state.phase === 'aim') state.aimX = clamp(x, 20, WIDTH - 20) },
 
-  shoot: (state) => {
+  press: (state) => {
     if (state.phase !== 'aim') return
     state.phase = 'flight'
     state.time = 0
@@ -144,9 +144,10 @@ const soccer = {
     }
 
     if (state.time < RESULT_TIME[state.result]) return null
-    if (state.misses >= MAX_MISSES) return state.result
-    state.phase = 'aim'
+    const { result } = state
     state.result = null
+    if (state.misses >= MAX_MISSES) return result
+    state.phase = 'aim'
     return null
   },
 

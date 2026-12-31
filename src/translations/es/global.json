@@ -285,6 +285,47 @@
                 "Rollback solicitado a la ronda anterior",
                 "TODO: comprar más antes de la demo"
             ]
+        },
+        "pour": {
+            "header": "huevo de pascua — sirve la perfecta",
+            "instructions": "Encontraste la segunda ronda. Mantén presionado para servir y suelta antes de la línea: la espuma 🍺 sigue subiendo. No le sirvas encima al bug 🐛. Tres errores y cierra el bar.",
+            "over": {
+                "over": "Stack overflow: se te tiró la cerveza.",
+                "under": "Error de desfase: le faltó cerveza.",
+                "bug": "¡Se ahogó un bug en tu cerveza!"
+            },
+            "labels": {
+                "score": "PUNTOS",
+                "perfect": "¡Perfecta!",
+                "good": "¡Salud!",
+                "over": "¡Te pasaste!",
+                "under": "¡Le faltó!",
+                "bug": "¡Un bug!",
+                "notes": {
+                    "perfect": "A producción, y en viernes",
+                    "good": "Pasó las pruebas",
+                    "over": "Stack overflow",
+                    "under": "Error de desfase",
+                    "bug": "No es proteína"
+                }
+            },
+            "controlsHint": "Mantén Espacio, el mouse o el dedo para servir · Esc para cerrar",
+            "titles": [
+                "Stack overflow en el tarro",
+                "Error de desfase: faltó un trago",
+                "Exceso de espuma en producción",
+                "El tarro no pasó la revisión de código",
+                "Funciona en mi tarro",
+                "Demasiada espuma, poca cerveza",
+                "Se sirvió directo en main",
+                "Falta validar el nivel antes de servir",
+                "Fuga de cerveza detectada",
+                "El bug pidió su propia ronda",
+                "Pruebas unitarias: 1 de 3 cervezas",
+                "La caguama no tiene respaldo",
+                "Tiempo de espera agotado: se calentó",
+                "TODO: servir despacio"
+            ]
         }
     },
     "language": {
@@ -328,9 +369,10 @@
         "help": "sobre, proyectos, experiencia, habilidades, contacto, cv, whoami, ls, limpiar\nEaster egg: futbol, o ↑ ↑ ↓ ↓ ← → ← → B A",
         "cv": "Descargando el CV en PDF...",
         "soccer": "El árbitro pita...",
-        "beer": "Sirviendo una fría...",
+        "beer": "Sirviendo una fría... ¿Otra?",
+        "another": "¡Otra ronda!",
         "sudo": "Aquí ya eres root.",
-        "secrets": "Permiso denegado. Buen intento. Aquí solo servimos cerveza.",
+        "secrets": "Permiso denegado. Buen intento. Aquí solo servimos cerveza... y otra.",
         "notFound": "Comando no encontrado",
         "commands": {
             "projects": "proyectos",

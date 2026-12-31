@@ -285,6 +285,47 @@
                 "Rollback requested to the previous round",
                 "TODO: buy more before the demo"
             ]
+        },
+        "pour": {
+            "header": "easter egg — pour the perfect beer",
+            "instructions": "You found the second round. Hold to pour and let go before the line: the foam 🍺 keeps rising. Don't pour on the bug 🐛. Three mistakes and the bar closes.",
+            "over": {
+                "over": "Stack overflow: you spilled the beer.",
+                "under": "Off-by-one error: not enough beer.",
+                "bug": "A bug drowned in your beer!"
+            },
+            "labels": {
+                "score": "POINTS",
+                "perfect": "Perfect!",
+                "good": "Cheers!",
+                "over": "Too much!",
+                "under": "Too little!",
+                "bug": "A bug!",
+                "notes": {
+                    "perfect": "To production, on a Friday",
+                    "good": "All tests passed",
+                    "over": "Stack overflow",
+                    "under": "Off-by-one error",
+                    "bug": "Not protein"
+                }
+            },
+            "controlsHint": "Hold Space, the mouse or a finger to pour · Esc to close",
+            "titles": [
+                "Stack overflow in the mug",
+                "Off-by-one error: one sip short",
+                "Too much foam in production",
+                "Mug failed code review",
+                "Works in my mug",
+                "All foam, no beer",
+                "Poured straight to main",
+                "Missing level check before pouring",
+                "Beer leak detected",
+                "Bug ordered its own round",
+                "Unit tests: 1 of 3 beers",
+                "No backup for the big bottle",
+                "Request timed out: beer got warm",
+                "TODO: pour slowly"
+            ]
         }
     },
     "language": {
@@ -328,9 +369,10 @@
         "help": "about, projects, experience, skills, contact, cv, whoami, ls, clear\nEaster egg: soccer, or ↑ ↑ ↓ ↓ ← → ← → B A",
         "cv": "Downloading CV as PDF...",
         "soccer": "The referee blows the whistle...",
-        "beer": "Pouring a cold one...",
+        "beer": "Pouring a cold one... Another?",
+        "another": "Another round!",
         "sudo": "You are already root here.",
-        "secrets": "Permission denied. Nice try. We only serve beer here.",
+        "secrets": "Permission denied. Nice try. We only serve beer here... and another.",
         "notFound": "Command not found",
         "commands": {
             "projects": "projects",

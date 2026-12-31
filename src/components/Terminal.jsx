@@ -18,6 +18,9 @@ const ALIASES = {
   juego: 'soccer',
   game: 'soccer',
   cerveza: 'beer',
+  otra: 'another',
+  'otra cerveza': 'another',
+  'another beer': 'another',
   limpiar: 'clear',
   salir: 'exit',
 }
@@ -68,6 +71,7 @@ const Terminal = ({ onExit, autoFocus = false, logClassName = '' }) => {
     soccer: () => { onExit?.(); openGame('soccer'); return t('terminal.soccer') },
     // Not in the help on purpose; secrets.txt drops the hint
     beer: () => { onExit?.(); openGame('beer'); return t('terminal.beer') },
+    another: () => { onExit?.(); openGame('pour'); return t('terminal.another') },
     sudo: () => t('terminal.sudo'),
     ls: () => 'about  projects  experience  skills  contact  cv  secrets.txt',
     'cat secrets.txt': () => t('terminal.secrets'),

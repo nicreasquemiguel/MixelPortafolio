@@ -18,7 +18,7 @@ export const projects = [
     kind: 'booking',
     stack: ['React', 'Tailwind CSS', 'Python', 'Django', 'DRF'],
     image: terraza,
-    live: 'https://terrazapineda-app.netlify.app/',
+    live: 'https://terrazapineda.com/',
     code: [
       { part: 'Frontend', url: 'https://github.com/nicreasquemiguel/TerrazaPineda_Frontend' },
       { part: 'Backend', url: 'https://github.com/nicreasquemiguel/TerrazaPineda_Backend' },
